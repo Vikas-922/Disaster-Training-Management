@@ -1,113 +1,668 @@
-# Disaster Management Training Portal
+# NDTM Disaster Training Management Portal - Complete Project Details
 
-Real-Time Monitoring System for Disaster Management Training Programs across India
+
+---
+
+## 📋 Table of Contents
+
+1. [Project Overview](#project-overview)
+2. [Technology Stack](#technology-stack)
+3. [System Architecture](#system-architecture)
+4. [Features & Modules](#features--modules)
+5. [User Roles & Workflows](#user-roles--workflows)
+6. [Database Schema](#database-schema)
+7. [API Endpoints](#api-endpoints)
+8. [Setup & Installation](#setup--installation)
+10. [Security Implementation](#security-implementation)
+
+---
 
 ## Project Overview
 
-This is a comprehensive digital platform for the National Disaster Management Authority (NDMA) to track, monitor, and analyze disaster management training programs in real-time. The system enables:
+A comprehensive digital platform for the **National Disaster Training Management (NDTM)** to track, monitor, and analyze disaster management training programs in real-time across India.
 
-- **Real-time data entry** by training partners (SDMAs, NGOs, Training Institutes)
-- **GIS-based visualization** of training locations across India
-- **Analytics and reports** for impact assessment
-- **Role-based access control** for different stakeholders
-- **Certificate verification** for training credentials
-- **Admin dashboard** for comprehensive monitoring and gap analysis
+### Core Objectives
 
-## Tech Stack
+✅ Real-time data entry by training partners (SDMAs, NGOs, Training Institutes)  
+✅ GIS-based visualization of training locations across India  
+✅ Analytics and reports for impact assessment  
+✅ Certificate verification for training credentials  
+✅ Admin dashboard for comprehensive monitoring and gap analysis
+
+---
+
+## Technology Stack
 
 ### Frontend
 
-- **React 19** - UI framework with Vite bundler
-- **React Router v6** - Client-side routing
-- **Axios** - HTTP client for API calls
-- **Leaflet** - Interactive GIS maps
-- **Recharts** - Data visualization and charts
-- **CSS Modules** - Scoped styling
+| Technology       | Purpose              | Version   |
+| ---------------- | -------------------- | --------- |
+| **React**        | UI Framework         | 19.x      |
+| **Vite**         | Build Tool           | 7.x       |
+| **React Router** | Client-side Routing  | v6        |
+| **Axios**        | HTTP Client          | 1.6.2     |
+| **Leaflet**      | Interactive GIS Maps | 1.9.4     |
+| **Recharts**     | Data Visualization   | Latest    |
+| **react-icons**  | Icon Library         | 20+ icons |
+| **CSS Modules**  | Scoped Styling       | Native    |
+
+**UI/UX Features:**
+
+- Responsive design (mobile, tablet, desktop)
+- Interactive charts and maps
+- Form validation
+- Drag-and-drop file uploads
+- Real-time notifications
 
 ### Backend
 
-- **Node.js + Express** - REST API server
-- **MongoDB** - NoSQL database
-- **Mongoose** - ODM for MongoDB
-- **JWT** - Authentication tokens
-- **Bcryptjs** - Password hashing
-- **Cloudinary** - File/image hosting (optional integration)
+| Technology     | Purpose              | Version      |
+| -------------- | -------------------- | ------------ |
+| **Node.js**    | Runtime Environment  | 16+          |
+| **Express**    | Web Framework        | 5.2.1        |
+| **MongoDB**    | NoSQL Database       | 5.x+         |
+| **Mongoose**   | ODM                  | Latest       |
+| **JWT**        | Authentication       | jsonwebtoken |
+| **bcryptjs**   | Password Hashing     | 2.4.3+       |
+| **Cloudinary** | File Hosting         | CDN-based    |
+| **Multer**     | File Upload Handling | 1.4.5+       |
 
-## Project Structure
+**Backend Features:**
+
+- RESTful API architecture
+- JWT authentication (7-day expiry)
+- Password hashing with salt rounds
+- Role-based access control
+- Error handling middleware
+- CORS enabled
+- Pagination support
+- Database indexing
+
+### Infrastructure
+
+- **Frontend Hosting:** Vercel / Netlify / AWS S3 + CloudFront
+- **Backend Hosting:** Heroku / Railway / AWS EC2
+- **Database:** MongoDB Atlas (cloud)
+- **File Storage:** Cloudinary CDN
+- **Version Control:** Git / GitHub
+
+---
+
+## System Architecture
 
 ```
-v1/
-├── frontend/                    # React + Vite application
-│   ├── src/
-│   │   ├── pages/              # Page components
-│   │   │   ├── Home.jsx
-│   │   │   ├── Login.jsx
-│   │   │   ├── Register.jsx
-│   │   │   ├── PartnerDashboard.jsx
-│   │   │   ├── AddTraining.jsx
-│   │   │   └── ...
-│   │   ├── components/         # Reusable components
-│   │   │   └── Sidebar.jsx
-│   │   ├── context/            # React Context
-│   │   │   └── AuthContext.jsx
-│   │   ├── utils/              # Utilities
-│   │   │   └── api.js          # Axios API client
-│   │   ├── styles/             # CSS Modules
-│   │   │   ├── common.css
-│   │   │   ├── Login.module.css
-│   │   │   ├── Dashboard.module.css
-│   │   │   └── ...
-│   │   ├── App.jsx
-│   │   ├── main.jsx
-│   │   └── index.css
-│   ├── public/                 # Static assets
-│   ├── package.json
-│   ├── vite.config.js
-│   └── index.html
-│
-└── server/                      # Express API server
-    ├── models/                 # Database schemas
-    │   ├── User.js
-    │   ├── Partner.js
-    │   ├── TrainingEvent.js
-    │   └── Certificate.js
-    ├── routes/                 # API endpoints
-    │   ├── auth.js
-    │   ├── trainings.js
-    │   ├── partners.js
-    │   ├── analytics.js
-    │   └── upload.js
-    ├── middleware/             # Custom middleware
-    │   └── auth.js
-    ├── controllers/            # Business logic (optional)
-    ├── index.js               # Main server file
-    ├── package.json
-    └── .env                   # Environment variables
+┌─────────────────────────────────────────────────────────────┐
+│                    Frontend (React + Vite)                   │
+│  ┌──────────────┐  ┌──────────────┐  ┌──────────────┐       │
+│  │   Public     │  │   Partner    │  │    Admin     │       │
+│  │   Module     │  │   Module     │  │   Module     │       │
+│  └──────────────┘  └──────────────┘  └──────────────┘       │
+│         │                 │                 │                │
+│         └────────────────┬────────────────┘                │
+│                          │                                   │
+│         ┌────────────────v────────────────┐                 │
+│         │    React Router + Auth Context  │                 │
+│         │    State Management             │                 │
+│         └────────────────┬────────────────┘                 │
+└────────────────────────┬─────────────────────────────────────┘
+                         │
+                 ┌───────v────────┐
+                 │   Axios Client  │
+                 │   (API Layer)   │
+                 └───────┬────────┘
+                         │
+┌────────────────────────v─────────────────────────────────────┐
+│              Backend (Express + Node.js)                      │
+│  ┌──────────────┐  ┌──────────────┐  ┌──────────────┐       │
+│  │  Auth Route  │  │ Training API │  │ Partner API  │       │
+│  └──────────────┘  └──────────────┘  └──────────────┘       │
+│         │                 │                 │                │
+│  ┌──────────────┐  ┌──────────────┐  ┌──────────────┐       │
+│  │  Analytics   │  │   Upload     │  │ Certificate  │       │
+│  └──────────────┘  └──────────────┘  └──────────────┘       │
+│         │                 │                 │                │
+│         └────────────────┬────────────────┘                │
+│                          │                                   │
+│         ┌────────────────v────────────────┐                 │
+│         │  Middleware (Auth, Error)       │                 │
+│         └────────────────┬────────────────┘                 │
+└────────────────────────┬─────────────────────────────────────┘
+                         │
+        ┌────────────────┴────────────────┐
+        │                                 │
+  ┌─────v────────┐            ┌──────────v──────┐
+  │  MongoDB     │            │   Cloudinary    │
+  │   Database   │            │    File Storage │
+  └──────────────┘            └─────────────────┘
 ```
 
-## Installation & Setup
+---
+
+## Features & Modules
+
+### 1. **Public Module** (Unauthenticated Users)
+
+#### Home Page (`Home.jsx`)
+
+- **Hero Section:** Landing introduction with CTAs
+- **Live Impact Counters:** Animated statistics
+  - 50K+ Volunteers trained
+  - 1,250+ Trainings conducted
+  - 28 States covered
+- **Features Showcase:** 6 highlight cards
+  - GIS-Based Visualization
+  - Advanced Analytics
+  - Secure & Verified
+  - Real-Time Data Entry
+  - Certificate Management
+  - Instant Notifications
+- **Latest News:** Recent training announcements
+- **Footer:** Government links and resources
+
+#### Map View (`Calendar.jsx` / Map Integration)
+
+- Interactive Leaflet map showing training locations
+- Color-coded markers by training status
+- Location search and filters
+- Training details popup
+- Coverage heatmap
+
+#### Certificate Verification (`VerifyCertificate.jsx`)
+
+- Search by Certificate ID
+- Display verified certificate details
+- Trainee information
+- Training confirmation
+- Timestamp verification
+
+#### Resources Page
+
+- Training materials library
+- Download guides and documents
+- FAQs
+- Contact information
+
+---
+
+### 2. **Partner Module** (Authenticated Partners)
+
+#### Partner Dashboard (`PartnerDashboard.jsx`)
+
+- **Overview Statistics:**
+  - Total trainings conducted
+  - Participants trained
+  - Trainings pending approval
+  - Recent activities
+- **Interactive Map:**
+  - View all partner trainings on map
+  - Filter by training theme/status
+  - Color-coded location markers
+- **Recent Trainings Table:**
+  - Status indicators
+  - Quick actions (view, edit, delete)
+- **Performance Metrics:**
+  - Training completion rate
+  - Participant engagement
+
+#### Add Training (`AddTraining.jsx`)
+
+- Comprehensive form with sections:
+  - **Event Details:** Title, theme, dates
+  - **Location Information:** State, district, city, pincode, coordinates
+  - **Interactive Map Picker:** Click to set coordinates
+  - **Resource Person Details:** Name, email (up to 3)
+  - **Uploads:**
+    - Event photos/videos (multiple)
+    - Participant list (CSV/Excel)
+  - **Trainee/Participant Details:**
+    - Manual entry in tabular format
+    - Add/Edit/Remove participants
+    - Aadhaar validation (12 digits)
+    - Email & phone validation
+- **File Upload:**
+  - Drag-and-drop support
+  - Cloudinary integration
+  - Real-time progress
+
+#### Edit Training (`EditTraining.jsx`)
+
+- Full edit capabilities
+- Load existing data
+- Modify all fields
+- Update participants
+- Re-upload files
+- Delete individual files with Cloudinary cleanup
+
+#### My Trainings (`MyTrainings.jsx`)
+
+- Table view of all partner trainings
+- **Columns:**
+  - Training title & theme
+  - Dates
+  - Location (state/district)
+  - Participants count
+  - Status badge (Pending, Approved, Rejected)
+- **Features:**
+  - Search functionality
+  - Pagination (10 items/page)
+  - Status-based filtering
+  - Quick actions (view, edit, delete)
+  - Rejection reason display
+
+#### View Training (`ViewTraining.jsx`)
+
+- Read-only training details
+- Display all information
+- View uploaded files/photos
+- Participant list
+- Training status with approval/rejection reason
+
+#### Profile (`Profile.jsx`)
+
+- **Organization Details:**
+  - Name, type, registration details
+  - Contact person
+  - Phone/email
+  - Address
+- **Credentials:**
+  - Documents
+  - Certifications
+- **Account Management:**
+  - Change password
+  - Edit profile
+  - Account settings
+
+#### Reports (`PartnerReports.jsx`)
+
+- **Multiple Report Types:**
+  - Training summary statistics
+  - Participant demographics
+  - Location coverage analysis
+  - Timeline charts
+  - Performance metrics
+- **Data Visualization:**
+  - Line charts (training trends)
+  - Bar charts (participant breakdown)
+  - Pie charts (theme distribution)
+  - Geographic heatmaps
+- **Export Functionality:**
+  - CSV export
+  - PDF reports
+  - Date range filtering
+
+---
+
+### 3. **Admin Module** (Administrators)
+
+#### Admin Dashboard
+
+- **National Overview:**
+  - Total trainings, participants, states covered
+  - Pending approvals count
+  - Recent activity feed
+- **Interactive Heatmap:**
+  - Training density by region
+  - State-wise analysis
+  - Gap identification
+- **Approval Queue:**
+  - Pending trainings
+  - Partner verification requests
+  - Quick approve/reject actions
+
+#### All Trainings
+
+- View all trainings (all partners)
+- **Admin Actions:**
+  - Approve/Reject trainings
+  - Add rejection reason
+  - View detailed information
+- **Filters:**
+  - By status (pending, approved, rejected)
+  - By partner
+  - By date range
+  - By location
+
+#### Partner Management
+
+- **Partner Listing:**
+  - Organization details
+  - Registration status
+  - Contact information
+- **Admin Actions:**
+  - Approve new partners
+  - Reject with reason
+  - View partner statistics
+  - Suspend/Deactivate
+
+#### Analytics & Reports
+
+- **Comprehensive Analytics:**
+  - Training trends over time
+  - Geographic coverage analysis
+  - Participant demographics
+  - Theme-wise breakdown
+  - Performance metrics
+- **Gap Analysis:**
+  - Identify under-trained states
+  - Theme coverage gaps
+  - Capacity planning insights
+- **Export & Reporting:**
+  - Generate PDF reports
+  - CSV data export
+  - Scheduled reports
+
+---
+
+## User Roles & Workflows
+
+### User Roles
+
+```
+┌─────────────────────────────────────────────────────┐
+│            USER ROLES & PERMISSIONS                 │
+├─────────────────────────────────────────────────────┤
+│                                                      │
+│  PUBLIC (Unauthenticated)                           │
+│  └─ View Home, Map, Verify Certificates             │
+│     Browse Resources                                │
+│                                                      │
+│  PARTNER (Authenticated Training Organization)      │
+│  └─ Dashboard, Add/Edit/View Trainings             │
+│     Upload Files, Manage Participants               │
+│     View Reports                                    │
+│                                                      │
+│  ADMIN (System Administrator)                       │
+│  └─ View All Trainings                              │
+│     Approve/Reject Trainings                        │
+│     Manage Partners                                 │
+│     View Analytics & Reports                        │
+│     System Configuration                            │
+│                                                      │
+└─────────────────────────────────────────────────────┘
+```
+
+### User Workflows
+
+#### Partner Workflow
+
+```
+1. Register Organization
+   ↓
+2. Await Admin Approval
+   ↓
+3. Login to Dashboard
+   ↓
+4. Add Training Event
+   ├─ Fill details
+   ├─ Select location on map
+   ├─ Upload files
+   └─ Add participants
+   ↓
+5. Submit for Approval
+   ↓
+6. Wait for Admin Review
+   ├─ Approved → Listed on Public Map
+   └─ Rejected → Show reason, allow resubmission
+   ↓
+7. View Reports & Analytics
+```
+
+#### Admin Workflow
+
+```
+1. Login to Admin Dashboard
+   ↓
+2. Review Pending Trainings
+   ├─ Approve → Add to public listings
+   └─ Reject → Send feedback to partner
+   ↓
+3. Manage Partner Approvals
+   ├─ Review applications
+   ├─ Approve organizations
+   └─ Reject with feedback
+   ↓
+4. Monitor Analytics
+   ├─ Track coverage
+   ├─ Identify gaps
+   └─ Generate reports
+   ↓
+5. Manage System
+   ├─ User management
+   ├─ Configure settings
+   └─ Monitor performance
+```
+
+#### Public User Workflow
+
+```
+1. Visit Portal Home
+   ↓
+2. View Live Impact Stats
+   ↓
+3. Browse Training Map
+   ├─ Zoom to region
+   ├─ Click location
+   └─ View details
+   ↓
+4. Verify Certificate (Optional)
+   ├─ Enter certificate ID
+   └─ View details
+   ↓
+5. Register as Partner (Optional)
+   └─ Start training organization
+```
+
+---
+
+## Database Schema
+
+### User Model
+
+```javascript
+{
+  _id: ObjectId,
+  email: String (unique),
+  password: String (hashed),
+  role: String (enum: "admin", "partner", "public"),
+  organizationName: String,
+  phone: String,
+  status: String (enum: "active", "inactive"),
+  partnerId: ObjectId (ref: Partner),
+  createdAt: Date,
+  approvedAt: Date,
+  approvedBy: ObjectId
+}
+```
+
+### Partner Model
+
+```javascript
+{
+  _id: ObjectId,
+  userId: ObjectId (ref: User),
+  organizationName: String,
+  organizationType: String (SDMA, NGO, Training Institute, etc.),
+  contactPerson: String,
+  phone: String,
+  email: String,
+  address: String,
+  district: String,
+  state: String,
+  registrationNumber: String,
+  documents: [{
+    filename: String,
+    url: String
+  }],
+  status: String (enum: "pending", "approved", "rejected"),
+  rejectionReason: String,
+  createdAt: Date,
+  approvedAt: Date,
+  approvedBy: ObjectId
+}
+```
+
+### TrainingEvent Model
+
+```javascript
+{
+  _id: ObjectId,
+  title: String,
+  theme: String (enum: Flood, Earthquake, Cyclone, etc.),
+  startDate: Date,
+  endDate: Date,
+  location: {
+    state: String,
+    district: String,
+    city: String,
+    pincode: String,
+    latitude: Number,
+    longitude: Number
+  },
+  trainerName: String,
+  trainerEmail: String,
+  resourcePersons: [{
+    name: String,
+    email: String
+  }],
+  participants: [{
+    fullName: String,
+    aadhaarNumber: String,
+    email: String,
+    phone: String
+  }],
+  participantsCount: Number,
+  photos: [{
+    filename: String,
+    url: String
+  }],
+  attendanceSheet: {
+    filename: String,
+    url: String
+  },
+  status: String (enum: "pending", "approved", "rejected"),
+  rejectionReason: String,
+  partnerId: ObjectId (ref: Partner),
+  createdAt: Date,
+  approvedAt: Date,
+  approvedBy: ObjectId
+}
+```
+
+### Certificate Model
+
+```javascript
+{
+  _id: ObjectId,
+  certificateId: String (unique),
+  traineeName: String,
+  aadhaarNumber: String,
+  trainingId: ObjectId (ref: TrainingEvent),
+  trainingTitle: String,
+  trainingTheme: String,
+  trainingDate: {
+    start: Date,
+    end: Date
+  },
+  organization: String,
+  issued: Boolean (default: true),
+  verifiedAt: Date,
+  createdAt: Date
+}
+```
+
+---
+
+## API Endpoints
+
+### Authentication Routes (`/api/auth`)
+
+| Method | Endpoint         | Description       | Auth |
+| ------ | ---------------- | ----------------- | ---- |
+| POST   | `/auth/register` | Register partner  | No   |
+| POST   | `/auth/login`    | Login user        | No   |
+| POST   | `/auth/refresh`  | Refresh JWT token | Yes  |
+
+### Training Routes (`/api/trainings`)
+
+| Method | Endpoint                | Description          | Auth | Role                 |
+| ------ | ----------------------- | -------------------- | ---- | -------------------- |
+| GET    | `/trainings`            | List trainings       | No   | Public/Partner/Admin |
+| GET    | `/trainings/:id`        | Get training details | No   | Public/Partner/Admin |
+| POST   | `/trainings`            | Create training      | Yes  | Partner              |
+| PUT    | `/trainings/:id`        | Update training      | Yes  | Partner (owner)      |
+| DELETE | `/trainings/:id`        | Delete training      | Yes  | Partner (owner)      |
+| PATCH  | `/trainings/:id/status` | Update status        | Yes  | Admin                |
+
+### Partner Routes (`/api/partners`)
+
+| Method | Endpoint                | Description         | Auth | Role                 |
+| ------ | ----------------------- | ------------------- | ---- | -------------------- |
+| GET    | `/partners`             | List partners       | Yes  | Admin                |
+| GET    | `/partners/:id`         | Get partner details | Yes  | Admin/Partner (self) |
+| POST   | `/partners`             | Create partner      | Yes  | Partner              |
+| PUT    | `/partners/:id`         | Update partner      | Yes  | Partner (self)       |
+| PATCH  | `/partners/:id/approve` | Approve partner     | Yes  | Admin                |
+| PATCH  | `/partners/:id/reject`  | Reject partner      | Yes  | Admin                |
+
+### Analytics Routes (`/api/analytics`)
+
+| Method | Endpoint               | Description     | Auth | Role          |
+| ------ | ---------------------- | --------------- | ---- | ------------- |
+| GET    | `/analytics/dashboard` | Dashboard stats | Yes  | Admin/Partner |
+| GET    | `/analytics/coverage`  | Coverage report | Yes  | Admin         |
+| GET    | `/analytics/gaps`      | Gap analysis    | Yes  | Admin         |
+
+### Upload Routes (`/api/upload`)
+
+| Method | Endpoint                  | Description                 | Auth |
+| ------ | ------------------------- | --------------------------- | ---- |
+| POST   | `/upload/single`          | Upload single file          | Yes  |
+| POST   | `/upload/multiple`        | Upload multiple files       | Yes  |
+| DELETE | `/upload/delete`          | Delete file from Cloudinary | Yes  |
+| DELETE | `/upload/delete-multiple` | Delete multiple files       | Yes  |
+
+### Certificate Routes (`/api/certificates`)
+
+| Method | Endpoint                        | Description        | Auth |
+| ------ | ------------------------------- | ------------------ | ---- |
+| GET    | `/certificates/verify/:aadhaar` | Verify certificate | No   |
+
+---
+
+## Setup & Installation
 
 ### Prerequisites
 
-- Node.js 16+ and npm/yarn
-- MongoDB (local or Atlas cloud)
+- Node.js 16+
+- MongoDB (local or Atlas)
 - Git
+- NPM or Yarn
 
 ### Backend Setup
 
 ```bash
-cd server
+# Clone repository
+git clone <repo-url>
+cd ndma/server
 
 # Install dependencies
 npm install
 
-# Create .env file and configure
-# Update MongoDB URI, JWT_SECRET, CLOUDINARY credentials
+# Create .env file
+cat > .env << EOF
+MONGODB_URI=mongodb://localhost:27017/disaster_training
+JWT_SECRET=your_secret_key_here_min_32_chars
+PORT=4000
+NODE_ENV=development
+CLOUDINARY_CLOUD_NAME=your_cloud_name
+CLOUDINARY_API_KEY=your_api_key
+CLOUDINARY_API_SECRET=your_api_secret
+EOF
 
 # Start development server
 npm run dev
 
-# Or production server
+# Or start production server
 npm start
 ```
 
@@ -116,7 +671,7 @@ npm start
 ### Frontend Setup
 
 ```bash
-cd frontend
+cd ndma/frontend
 
 # Install dependencies
 npm install
@@ -126,175 +681,117 @@ npm run dev
 
 # Or build for production
 npm run build
+npm run preview
 ```
 
 **Frontend runs on:** `http://localhost:3000`
 
-## API Endpoints
-
-### Authentication
-
-- `POST /api/auth/register` - Partner registration
-- `POST /api/auth/login` - User login
-- `POST /api/auth/refresh` - Refresh JWT token
-
-### Training Events
-
-- `GET /api/trainings` - List approved trainings (public)
-- `GET /api/trainings/:id` - Get training details
-- `POST /api/trainings` - Create new training (partner only)
-- `PATCH /api/trainings/:id/status` - Update status (admin only)
-- `DELETE /api/trainings/:id` - Delete training
-
-### Partners
-
-- `GET /api/partners` - List partners (admin only)
-- `PATCH /api/partners/:id/approve` - Approve partner
-- `PATCH /api/partners/:id/reject` - Reject partner
-
-### Analytics
-
-- `GET /api/analytics/dashboard` - Dashboard stats
-- `GET /api/analytics/coverage` - Coverage report
-- `GET /api/analytics/gaps` - Gap analysis
-
-## Features
-
-### Public Module
-
-- **Home Page**: Landing page with impact counters and features overview
-- **Map View**: Interactive map showing approved training locations
-- **Certificate Verification**: Verify training certificates with certificate ID
-
-### Partner Module
-
-- **Dashboard**: Overview of partner's trainings and statistics
-- **Add Training**: Submit new training events with location picker and file uploads
-- **My Trainings**: View all submitted trainings with status tracking
-- **Profile**: Manage organization details and credentials
-
-### Admin Module
-
-- **Dashboard**: National-level overview with heatmaps and activity feed
-- **All Trainings**: Review and approve/reject training submissions
-- **Partner Management**: Approve new partner registrations
-- **Reports**: Generate comprehensive analytics and gap analysis reports
-
-## Database Models
-
-### User
-
-- Email, password, role, organization reference, status
-
-### Partner
-
-- Organization details, contact info, documents, approval status
-
-### TrainingEvent
-
-- Title, theme, dates, location (with GIS coordinates), participants, status
-
-### Certificate
-
-- Certificate ID, trainee name, training reference, verification status
-
-## Environment Variables
-
-### Backend (.env)
-
-```
-PORT=4000
-NODE_ENV=development
-MONGODB_URI=mongodb://localhost:27017/disaster_training
-FRONTEND_URL=http://localhost:3000
-JWT_SECRET=your_secure_secret_key
-CLOUDINARY_CLOUD_NAME=your_cloud_name
-CLOUDINARY_API_KEY=your_api_key
-CLOUDINARY_API_SECRET=your_api_secret
-```
-
-### Frontend (.env)
-
-```
-VITE_API_BASE_URL=http://localhost:4000/api
-```
-
-## Authentication Flow
-
-1. User registers/logs in with role (partner/admin)
-2. Server validates credentials and returns JWT token
-3. Frontend stores token in localStorage
-4. Axios interceptor adds token to all API requests
-5. Server validates token and authorizes requests based on role
-6. Token refreshed automatically on expiry
-
-## Data Flow
-
-```
-Partner submits training → Pending status → Admin review → Approved/Rejected
-                                                              ↓
-                                                    Visible on public map
-                                                    Included in analytics
-                                                    Available for cert generation
-```
-
-## Styling
-
-- **Common CSS**: Global styles in `common.css` (variables, layout, components)
-- **Page Styles**: Individual CSS modules for each page (scoped styling)
-- **Design System**: Color variables, responsive grid system, reusable components
-
-## Future Enhancements
-
-- [ ] Mobile app using React Native
-- [ ] Real-time notifications via Socket.IO
-- [ ] Advanced map features (clustering, filters, heatmap)
-- [ ] Export reports to PDF/Excel
-- [ ] Integration with NDMA's existing systems
-- [ ] Multi-language support
-- [ ] Video training modules
-- [ ] Mobile app for field data collection
-
-## Development Tips
-
-- Use `npm run dev` for both frontend and backend during development
-- Check browser console and server logs for errors
-- API calls are centralized in `frontend/src/utils/api.js`
-- Authentication state is managed via React Context
-- Protected routes enforce role-based access control
-
-## Deployment
-
-### Backend (Heroku/Render/Railway)
+### Database Seeding (Optional)
 
 ```bash
-# Push code to git
-# Connect to deployment platform
-# Set environment variables
-# Deploy
+# Seed with dummy data
+node server/seed.js
+
+# Creates:
+# - 2 partners
+# - 3 trainings
+# - Test accounts
 ```
 
-### Frontend (Vercel/Netlify)
+### Test Accounts
 
-```bash
-# npm run build creates optimized dist/
-# Deploy dist/ folder to Vercel/Netlify
-```
-
-## Support & Documentation
-
-For issues or questions:
-
-1. Check logs in browser console (frontend) or terminal (backend)
-2. Verify environment variables are set correctly
-3. Ensure MongoDB is running and accessible
-4. Check network tab in browser dev tools for API errors
-
-## License
-
-Government of India - National Disaster Management Authority (NDMA)
+| Role      | Email                | Password    |
+| --------- | -------------------- | ----------- |
+| Admin     | admin@example.com    | admin123    |
+| Partner   | partner@example.com  | password123 |
+| Partner 2 | partner2@example.com | password123 |
 
 ---
 
-**Created for Capacity Building & Training Division, NDMA**
-Real-Time Monitoring System for Disaster Management Training Programs
+## Security Implementation
+
+### Authentication & Authorization
+
+✅ **JWT Tokens**
+
+- 7-day expiry
+- Refresh token support
+- Secure header transmission
+
+✅ **Password Security**
+
+- bcryptjs hashing (10 salt rounds)
+- No plaintext storage
+- Minimum complexity requirements
+
+✅ **Role-Based Access Control**
+
+- Endpoint-level authorization
+- Role validation middleware
+- Resource ownership verification
+
+### Data Protection
+
+✅ **Input Validation**
+
+- Email format validation
+- Aadhaar number validation (12 digits)
+- Phone number validation (10 digits)
+- File type restrictions
+
+✅ **Database Security**
+
+- Indexed queries for performance
+- Parameterized queries (Mongoose)
+- User data encryption ready
+
+✅ **File Security**
+
+- Cloudinary CDN storage
+- File type validation
+- Size limits (30MB max)
+- Automatic cleanup on deletion
+
+### API Security
+
+✅ **CORS Configuration**
+
+- Restricted origins (development)
+- Production domain whitelist
+
+✅ **Error Handling**
+
+- Generic error messages
+- No stack trace exposure
+- Proper HTTP status codes
+
+✅ **Rate Limiting** (Recommended)
+
+- Implement request throttling
+- DDoS protection
+
+---
+
+## Performance Optimizations
+
+✅ Database indexing on frequently queried fields  
+✅ Pagination for large datasets  
+✅ Lazy loading for frontend components  
+✅ CSS Modules for scoped styling  
+✅ Cloudinary CDN for file delivery  
+✅ React Router code splitting
+
+---
+
+## Future Enhancements
+
+📋 Mobile app (React Native)  
+📊 Advanced analytics dashboard  
+🔔 Real-time notifications (WebSockets)  
+📧 Email notifications  
+🎓 Certificate generation (PDF)  
+🗺️ Advanced GIS features  
+🔍 Full-text search  
+📱 SMS notifications  
+🤖 AI-powered gap analysis
+
