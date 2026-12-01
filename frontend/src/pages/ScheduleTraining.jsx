@@ -1,71 +1,14 @@
 import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import {
-  MapContainer,
-  TileLayer,
-  Marker,
-  Popup,
-  useMapEvents,
-} from "react-leaflet";
-import L from "leaflet";
-import "leaflet/dist/leaflet.css";
 import Sidebar from "../components/Sidebar";
+import LocationMap from "../components/LocationMap";
 import { trainingAPI } from "../utils/api";
 import themeOptions from "../data/themes.json";
 import statesDistrictsData from "../data/statesDistricts.json";
 import styles from "../styles/Form.module.css";
 
-delete L.Icon.Default.prototype._getIconUrl;
-L.Icon.Default.mergeOptions({
-  iconRetinaUrl:
-    "https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/images/marker-icon-2x.png",
-  iconUrl:
-    "https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/images/marker-icon.png",
-  shadowUrl:
-    "https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/images/marker-shadow.png",
-});
-
 const stateDistrictMap = statesDistrictsData.districts;
 const stateList = statesDistrictsData.states;
-
-function LocationPicker({ onLocationSelect, initialLat, initialLng }) {
-  const [position, setPosition] = useState([
-    initialLat || 20.5937,
-    initialLng || 78.9629,
-  ]);
-
-  function LocationMarker() {
-    useMapEvents({
-      click: (e) => {
-        const { lat, lng } = e.latlng;
-        setPosition([lat, lng]);
-        onLocationSelect(lat, lng);
-      },
-    });
-
-    return position ? (
-      <Marker position={position}>
-        <Popup>
-          Location: {position[0].toFixed(4)}, {position[1].toFixed(4)}
-        </Popup>
-      </Marker>
-    ) : null;
-  }
-
-  return (
-    <MapContainer
-      center={position}
-      zoom={5}
-      style={{ height: "300px", width: "100%", borderRadius: "8px" }}
-    >
-      <TileLayer
-        attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
-        url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
-      />
-      <LocationMarker />
-    </MapContainer>
-  );
-}
 
 export default function ScheduleTraining() {
   const navigate = useNavigate();
@@ -322,7 +265,7 @@ export default function ScheduleTraining() {
                         overflow: "hidden",
                       }}
                     >
-                      <LocationPicker
+                      <LocationMap
                         onLocationSelect={(lat, lng) => {
                           setFormData((prev) => ({
                             ...prev,

@@ -2,75 +2,16 @@ import React, { useState, useEffect } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import { CiCamera, CiFileOn } from "react-icons/ci";
 import { FiMenu } from "react-icons/fi";
-import {
-  MapContainer,
-  TileLayer,
-  Marker,
-  Popup,
-  useMapEvents,
-} from "react-leaflet";
-import L from "leaflet";
-import "leaflet/dist/leaflet.css";
 import Sidebar from "../components/Sidebar";
+import LocationMap from "../components/LocationMap";
 import { trainingAPI, uploadAPI } from "../utils/api";
 import themeOptions from "../data/themes.json";
 import statesDistrictsData from "../data/statesDistricts.json";
 import styles from "../styles/Form.module.css";
 
-// Fix default marker icon.
-delete L.Icon.Default.prototype._getIconUrl;
-L.Icon.Default.mergeOptions({
-  iconRetinaUrl:
-    "https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/images/marker-icon-2x.png",
-  iconUrl:
-    "https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/images/marker-icon.png",
-  shadowUrl:
-    "https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/images/marker-shadow.png",
-});
-
 // Extract data from JSON
 const stateDistrictMap = statesDistrictsData.districts;
 const stateList = statesDistrictsData.states;
-
-// Location Picker Component
-function LocationPicker({ onLocationSelect, initialLat, initialLng }) {
-  const [position, setPosition] = useState([
-    initialLat || 20.5937,
-    initialLng || 78.9629,
-  ]); // India center
-
-  function LocationMarker() {
-    const map = useMapEvents({
-      click: (e) => {
-        const { lat, lng } = e.latlng;
-        setPosition([lat, lng]);
-        onLocationSelect(lat, lng);
-      },
-    });
-
-    return position ? (
-      <Marker position={position}>
-        <Popup>
-          Location: {position[0].toFixed(4)}, {position[1].toFixed(4)}
-        </Popup>
-      </Marker>
-    ) : null;
-  }
-
-  return (
-    <MapContainer
-      center={position}
-      zoom={5}
-      style={{ height: "300px", width: "100%", borderRadius: "8px" }}
-    >
-      <TileLayer
-        attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
-        url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
-      />
-      <LocationMarker />
-    </MapContainer>
-  );
-}
 
 export default function AddTraining() {
   const navigate = useNavigate();
@@ -558,7 +499,7 @@ export default function AddTraining() {
                         overflow: "hidden",
                       }}
                     >
-                      <LocationPicker
+                      <LocationMap
                         onLocationSelect={(lat, lng) => {
                           setFormData((prev) => ({
                             ...prev,
@@ -577,8 +518,8 @@ export default function AddTraining() {
                         color: "#666",
                       }}
                     >
-                      Click on the map to select the exact location of your
-                      training event
+                      Click the map to activate it, then click to select the
+                      exact location of your training event
                     </small>
                   </div>
                 </div>
@@ -659,7 +600,7 @@ export default function AddTraining() {
                           <div className={styles["upload-area-subtitle"]}>
                             {uploadingPhotos
                               ? "Uploading to cloud..."
-                              : "Drag and drop or click to upload"}
+                              : "Click to upload"}
                           </div>
                         </div>
                         <div className={styles["upload-area-icon"]}>
@@ -711,7 +652,7 @@ export default function AddTraining() {
                             Participant List (CSV/Excel)
                           </div>
                           <div className={styles["upload-area-subtitle"]}>
-                            Drag and drop or click to upload
+                            Click to upload
                           </div>
                         </div>
                         <div className={styles["upload-area-icon"]}>

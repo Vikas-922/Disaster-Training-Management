@@ -1,46 +1,10 @@
 import React, { useState, useEffect } from "react";
 import { useNavigate, useParams } from "react-router-dom";
-import { MapContainer, TileLayer, Marker, Popup } from "react-leaflet";
-import L from "leaflet";
-import "leaflet/dist/leaflet.css";
 import Sidebar from "../components/Sidebar";
+import LocationMap from "../components/LocationMap";
 import { trainingAPI } from "../utils/api";
 import styles from "../styles/Form.module.css";
 import { FiDownload } from "react-icons/fi";
-
-// Fix default marker icon
-delete L.Icon.Default.prototype._getIconUrl;
-L.Icon.Default.mergeOptions({
-  iconRetinaUrl:
-    "https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/images/marker-icon-2x.png",
-  iconUrl:
-    "https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/images/marker-icon.png",
-  shadowUrl:
-    "https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/images/marker-shadow.png",
-});
-
-// Static Map Viewer
-function LocationViewer({ lat, lng }) {
-  const position = [lat || 20.5937, lng || 78.9629];
-
-  return (
-    <MapContainer
-      center={position}
-      zoom={10}
-      style={{ height: "300px", width: "100%", borderRadius: "8px" }}
-    >
-      <TileLayer
-        attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
-        url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
-      />
-      <Marker position={position}>
-        <Popup>
-          Location: {position[0].toFixed(4)}, {position[1].toFixed(4)}
-        </Popup>
-      </Marker>
-    </MapContainer>
-  );
-}
 
 const ViewField = ({ label, value }) => (
   <div className={styles["form-group"]} style={{ pointerEvents: "none" }}>
@@ -276,9 +240,10 @@ export default function ViewTraining() {
                       overflow: "hidden",
                     }}
                   >
-                    <LocationViewer
-                      lat={training.location?.latitude}
-                      lng={training.location?.longitude}
+                    <LocationMap
+                      initialLat={training.location?.latitude}
+                      initialLng={training.location?.longitude}
+                      zoom={10}
                     />
                   </div>
                 </div>
