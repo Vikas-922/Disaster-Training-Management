@@ -196,6 +196,7 @@ export default function Calendar() {
   const [trainings, setTrainings] = useState([]);
   const [loading, setLoading] = useState(true);
   const [selectedTraining, setSelectedTraining] = useState(null);
+  const [expandedTrainingId, setExpandedTrainingId] = useState(null);
   const [showMapModal, setShowMapModal] = useState(false);
 
   const themes = ["all", ...themeOptions.map((theme) => theme.value)];
@@ -462,7 +463,19 @@ export default function Calendar() {
           {!loading && (
             <div className={styles["trainings-grid"]}>
               {filteredTrainings.map((training) => (
-                <div key={training._id} className={styles["training-card"]}>
+                <div
+                  key={training._id}
+                  className={`${styles["training-card"]} ${
+                    expandedTrainingId === training._id
+                      ? styles["training-card-expanded"]
+                      : ""
+                  }`}
+                  onClick={() =>
+                    setExpandedTrainingId((currentId) =>
+                      currentId === training._id ? null : training._id,
+                    )
+                  }
+                >
                   <div className={styles["card-header"]}>
                     <div className={styles["date-badge"]}>
                       {new Date(training.startDate).toLocaleDateString(
@@ -485,57 +498,71 @@ export default function Calendar() {
 
                     <div className={styles["training-details"]}>
                       <div className={styles["detail"]}>
-                        <FiCalendar className={styles["detail-icon"]} />
-                        <span>
-                          {new Date(training.startDate).toLocaleDateString(
-                            "en-US",
-                            {
-                              weekday: "long",
-                              year: "numeric",
-                              month: "long",
-                              day: "numeric",
-                            },
-                          )}
-                        </span>
-                      </div>
-
-                      <div className={styles["detail"]}>
-                        <FiClock className={styles["detail-icon"]} />
-                        <span>
-                          {new Date(training.startDate).toLocaleTimeString(
-                            "en-US",
-                            { hour: "2-digit", minute: "2-digit" },
-                          )}{" "}
-                          -{" "}
-                          {new Date(training.endDate).toLocaleTimeString(
-                            "en-US",
-                            { hour: "2-digit", minute: "2-digit" },
-                          )}
-                        </span>
-                      </div>
-
-                      <div className={styles["detail"]}>
                         <FiMapPin className={styles["detail-icon"]} />
                         <span>
                           {training.location.city}, {training.location.state}
                         </span>
                       </div>
-
-                      <div className={styles["detail"]}>
-                        <FiUsers className={styles["detail-icon"]} />
-                        <span>~{training.participantsCount} Participants</span>
-                      </div>
                     </div>
                   </div>
 
-                  <div className={styles["card-footer"]}>
-                    <button
-                      className={styles["details-btn"]}
-                      onClick={() => setSelectedTraining(training)}
+                  {expandedTrainingId === training._id && (
+                    <div
+                      className={styles["expanded-details"]}
+                      onClick={(event) => event.stopPropagation()}
                     >
-                      View Details
-                    </button>
-                  </div>
+                      <div className={styles["training-details"]}>
+                        <div className={styles["detail"]}>
+                          <FiCalendar className={styles["detail-icon"]} />
+                          <span>
+                            {new Date(training.startDate).toLocaleDateString(
+                              "en-US",
+                              {
+                                weekday: "long",
+                                year: "numeric",
+                                month: "long",
+                                day: "numeric",
+                              },
+                            )}
+                          </span>
+                        </div>
+
+                        <div className={styles["detail"]}>
+                          <FiClock className={styles["detail-icon"]} />
+                          <span>
+                            {new Date(training.startDate).toLocaleTimeString(
+                              "en-US",
+                              { hour: "2-digit", minute: "2-digit" },
+                            )}{" "}
+                            -{" "}
+                            {new Date(training.endDate).toLocaleTimeString(
+                              "en-US",
+                              { hour: "2-digit", minute: "2-digit" },
+                            )}
+                          </span>
+                        </div>
+
+                        <div className={styles["detail"]}>
+                          <FiUsers className={styles["detail-icon"]} />
+                          <span>
+                            ~{training.participantsCount} Participants
+                          </span>
+                        </div>
+                      </div>
+
+                      <div className={styles["card-footer"]}>
+                        <button
+                          className={styles["details-btn"]}
+                          onClick={(event) => {
+                            event.stopPropagation();
+                            setSelectedTraining(training);
+                          }}
+                        >
+                          View Full Details
+                        </button>
+                      </div>
+                    </div>
+                  )}
                 </div>
               ))}
             </div>

@@ -86,7 +86,9 @@ export default function Home() {
         {/* Disaster Preparedness Section */}
         <section className={styles["preparedness-section"]}>
           <div className={styles["preparedness-wrapper"]}>
-            <h2 className={styles["section-title"]}>
+            <h2
+              className={`${styles["section-title"]} ${styles["title-smd"]}`}
+            >
               Disaster Preparedness & Safety
             </h2>
             <div className={styles["disaster-grid"]}>
@@ -285,7 +287,7 @@ export default function Home() {
         {/* Latest News */}
         <section className={styles["news-section"]}>
           <div className={styles["news-wrapper"]}>
-            <h2 className={styles["section-title"]}>Latest News</h2>
+            <h2 className={styles["section-title"] + " " + styles["title-smd"]}>Latest News</h2>
             <div className={styles["news-list"]}>
               <div className={styles["news-item"]}>
                 <div className={styles["news-item-content"]}>
@@ -339,7 +341,7 @@ export default function Home() {
           <div className={styles["social-wrapper"]}>
             <div className={styles["social-header"]}>
               <span className={styles["social-icon"]}>📱</span>
-              <h2 className={styles["social-title"]}>Social Media</h2>
+              <h2 className={styles["social-title"] + " " + styles["title-smd"]}>Social Media</h2>
             </div>
             <div className={styles["social-grid"]}>
               {/* Twitter Card */}
@@ -451,7 +453,7 @@ export default function Home() {
         {/* CTA Section */}
         <section className={styles["cta-section"]}>
           <div className={styles["cta-wrapper"]}>
-            <h2 className={styles["cta-title"]}>Ready to Get Started?</h2>
+            <h2 className={styles["cta-title"] + " " + styles["title-smd"]}>Ready to Get Started?</h2>
             <p className={styles["cta-subtitle"]}>
               Join thousands of organizations building disaster resilience
               across India
