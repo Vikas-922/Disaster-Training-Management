@@ -5,13 +5,13 @@ const mongoose = require("mongoose");
 
 const app = express();
 
-console.log("🚀 Server initialization started...");
+console.log("Server initialization started...");
 
 // =====================
 // ENV DEBUG
 // =====================
-console.log("📦 ENV CHECK:");
-console.log("MONGODB_URI:", process.env.MONGODB_URI ? "✅ Loaded" : "❌ Missing");
+console.log("ENV CHECK:");
+console.log("MONGODB_URI:", process.env.MONGODB_URI ? "Loaded" : "Missing");
 console.log("FRONTEND_URL:", process.env.FRONTEND_URL || "Not set");
 console.log("NODE_ENV:", process.env.NODE_ENV);
 
@@ -30,7 +30,7 @@ app.use(express.urlencoded({ extended: true }));
 
 // Request Logger (VERY IMPORTANT)
 app.use((req, res, next) => {
-  console.log(`📡 ${req.method} ${req.url}`);
+  console.log(`${req.method} ${req.url}`);
   next();
 });
 
@@ -40,15 +40,15 @@ app.use((req, res, next) => {
 const MONGODB_URI =
   process.env.MONGODB_URI || "mongodb://localhost:27017/DTM";
 
-console.log("🔌 Attempting MongoDB connection...");
+console.log("Attempting MongoDB connection...");
 
 mongoose
   .connect(MONGODB_URI)
   .then(() => {
-    console.log("✅ MongoDB connected successfully");
+    console.log("MongoDB connected successfully");
   })
   .catch((err) => {
-    console.error("❌ MongoDB connection failed:");
+    console.error("MongoDB connection failed:");
     console.error(err.message);
   });
 
@@ -56,7 +56,7 @@ mongoose
 // ROUTES
 // =====================
 app.get("/", (req, res) => {
-  console.log("🏠 Root endpoint hit");
+  console.log("Root endpoint hit");
   res.send("Welcome to the Disaster Training Management API");
 });
 
@@ -71,7 +71,7 @@ app.use("/api/certificates", require("./routes/certificates.js"));
 // HEALTH CHECK
 // =====================
 app.get("/api/health", (req, res) => {
-  console.log("💚 Health check endpoint hit");
+  console.log("Health check endpoint hit");
   res.json({ message: "Server is running" });
 });
 
@@ -79,7 +79,7 @@ app.get("/api/health", (req, res) => {
 // ERROR HANDLER
 // =====================
 app.use((err, req, res, next) => {
-  console.error("🔥 ERROR OCCURRED:");
+  console.error("ERROR OCCURRED:");
   console.error("Message:", err.message);
   console.error("Stack:", err.stack);
 
@@ -99,12 +99,12 @@ async function startServer() {
     // Wait for mongoose to connect (already initiated above)
     // If not connected yet, await the connection
     if (mongoose.connection.readyState !== 1) {
-      console.log("⏳ Waiting for MongoDB connection before starting server...");
+      console.log("Waiting for MongoDB connection before starting server...");
       await mongoose.connection.asPromise();
     }
 
     app.listen(PORT, () => {
-      console.log(`🚀 Server running on port ${PORT}`);
+      console.log(`Server running on port ${PORT}`);
     });
   } catch (err) {
     console.error("Failed to start server:", err.message);
