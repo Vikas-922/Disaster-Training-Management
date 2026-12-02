@@ -111,7 +111,7 @@ export default function ParticipantDashboard() {
           >
             <FiMenu size={24} />
           </button>
-          <h1 className={styles.title}>Participant - {fullName}</h1>
+          <h1 className={styles.title}>{fullName}</h1>
           <div className={styles.headerActions}>
             <button 
               className={styles.notificationButton} 

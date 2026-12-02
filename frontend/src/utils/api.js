@@ -18,10 +18,9 @@ api.interceptors.request.use((config) => {
 });
 
 export const authAPI = {
-  login: (email, password, role) =>
-    api.post("/auth/login", { email, password, role }),
-  participantLogin: (email, aadhaarNumber) =>
-    api.post("/auth/participant-login", { email, aadhaarNumber }),
+  login: (email, password) => api.post("/auth/login", { email, password }),
+  participantLogin: (email, password) =>
+    api.post("/auth/participant-login", { email, password }),
   participantRegister: (data) => api.post("/auth/participant-register", data),
   register: (data) => api.post("/auth/register", data),
   refreshToken: () => api.post("/auth/refresh"),
@@ -30,6 +29,7 @@ export const authAPI = {
 export const participantAPI = {
   getProfile: () => api.get("/auth/participant/profile"),
   updateProfile: (data) => api.put("/auth/participant/profile", data),
+  changePassword: (data) => api.put("/auth/participant/password", data),
   getRecords: () => api.get("/auth/participant/records"),
   getDashboard: () => api.get("/auth/participant/dashboard"),
   getNotifications: () => api.get("/auth/participant/notifications"),

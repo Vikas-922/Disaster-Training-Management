@@ -11,12 +11,14 @@ export default function ParticipantRegister() {
     fullName: "",
     aadhaarNumber: "",
     email: "",
+    password: "",
     phone: "",
     dateOfBirth: "",
     gender: "",
     state: "",
     nearbyDistricts: [],
   });
+  const [confirmPassword, setConfirmPassword] = useState("");
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
 
@@ -98,6 +100,16 @@ export default function ParticipantRegister() {
       return;
     }
 
+    if (formData.password.length < 8) {
+      setError("Password must be at least 8 characters.");
+      return;
+    }
+
+    if (formData.password !== confirmPassword) {
+      setError("Passwords do not match.");
+      return;
+    }
+
     if (formData.nearbyDistricts.length !== 3) {
       setError("Please select exactly 3 nearby districts.");
       return;
@@ -106,8 +118,8 @@ export default function ParticipantRegister() {
     setLoading(true);
     try {
       await authAPI.participantRegister(formData);
-      alert("Registration successful. Please log in with your email and Aadhaar number.");
-      navigate("/login?role=participant");
+      alert("Registration successful. Please log in with your email and password.");
+      navigate("/login");
     } catch (err) {
       setError(err.response?.data?.message || "Registration failed. Please try again.");
     } finally {
@@ -178,6 +190,30 @@ export default function ParticipantRegister() {
                   onChange={handleChange}
                   placeholder="10-digit phone number"
                   maxLength="10"
+                  required
+                />
+              </div>
+            </div>
+
+            <div className={styles["register-form-row"]}>
+              <div className={styles["register-form-group"]}>
+                <label>Password</label>
+                <input
+                  type="password"
+                  name="password"
+                  value={formData.password}
+                  onChange={handleChange}
+                  minLength="8"
+                  required
+                />
+              </div>
+              <div className={styles["register-form-group"]}>
+                <label>Confirm Password</label>
+                <input
+                  type="password"
+                  value={confirmPassword}
+                  onChange={(e) => setConfirmPassword(e.target.value)}
+                  minLength="8"
                   required
                 />
               </div>
@@ -273,7 +309,7 @@ export default function ParticipantRegister() {
             Already registered?{" "}
             <button
               type="button"
-              onClick={() => navigate("/login?role=participant")}
+              onClick={() => navigate("/login")}
               style={{
                 border: "none",
                 background: "transparent",

@@ -1,4 +1,5 @@
 const mongoose = require("mongoose");
+const bcryptjs = require("bcryptjs");
 
 const TrainingsSubSchema = new mongoose.Schema({
   trainingId: { type: mongoose.Schema.Types.ObjectId, ref: "TrainingEvent" },
@@ -37,6 +38,10 @@ const ParticipantSchema = new mongoose.Schema({
     sparse: true,
   },
   email: { type: String, lowercase: true },
+  password: {
+    type: String,
+    select: false,
+  },
   phone: String,
   dateOfBirth: Date,
   gender: {
@@ -52,5 +57,14 @@ const ParticipantSchema = new mongoose.Schema({
     default: Date.now,
   },
 });
+
+ParticipantSchema.pre("save", async function () {
+  if (!this.isModified("password") || !this.password) return;
+  this.password = await bcryptjs.hash(this.password, 10);
+});
+
+ParticipantSchema.methods.comparePassword = function (password) {
+  return bcryptjs.compare(password, this.password);
+};
 
 module.exports = mongoose.model("Participant", ParticipantSchema);

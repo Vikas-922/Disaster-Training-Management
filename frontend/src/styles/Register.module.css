@@ -54,6 +54,62 @@
   grid-template-columns: 1fr;
 }
 
+.districtSection {
+  display: grid;
+  gap: 12px;
+  padding: 10px;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  background: #f9fafb;
+}
+
+.districtSection h3 {
+  margin: 0;
+  color: #1f2937;
+  font-size: 14px;
+}
+
+.districtGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 8px;
+  max-height: 280px;
+  overflow-y: auto;
+  padding: 2px 4px 2px 2px;
+}
+
+.checkboxLabel {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  padding: 6px 8px;
+  border: 1px solid #e5e7eb;
+  border-radius: 6px;
+  background: white;
+  color: #374151;
+  font-size: 13px;
+  cursor: pointer;
+  transition: border-color 0.2s, background-color 0.2s;
+}
+
+.checkboxLabel:hover {
+  border-color: var(--primary-color);
+  background: #eff6ff;
+}
+
+.checkboxLabel input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+  flex: 0 0 auto;
+  margin: 0;
+  accent-color: var(--primary-color);
+}
+
+.checkboxLabel input[type="checkbox"]:disabled {
+  cursor: not-allowed;
+}
+
 .register-form-group {
   display: flex;
   flex-direction: column;
@@ -163,5 +219,14 @@
 
   .register-form-row {
     grid-template-columns: 1fr;
+  }
+
+  .districtSection {
+    padding: 8px;
+  }
+
+  .districtGrid {
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+    max-height: 240px;
   }
 }

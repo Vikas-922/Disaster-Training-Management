@@ -75,7 +75,7 @@ export default function Register() {
           ? "Partner added successfully!"
           : "Registration submitted successfully! Please wait for admin approval.",
       );
-      navigate(isAdminRoute ? "/admin/partners" : "/login?role=partner");
+      navigate(isAdminRoute ? "/admin/partners" : "/login");
     } catch (err) {
       setError(
         err.response?.data?.message ||

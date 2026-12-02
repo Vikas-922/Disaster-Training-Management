@@ -467,9 +467,9 @@ export default function Home() {
               </button>
               <button
                 className={`${styles["cta-btn"]} ${styles["cta-btn-secondary"]}`}
-                onClick={() => navigate("/login?role=partner")}
+                onClick={() => navigate("/login")}
               >
-                Partner Login
+                Login
               </button>
             </div>
           </div>

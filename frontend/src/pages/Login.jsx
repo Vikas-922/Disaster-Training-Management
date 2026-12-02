@@ -1,15 +1,13 @@
 import React, { useState } from "react";
-import { useNavigate, useSearchParams } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
 import Navbar from "../components/Navbar";
 import { authAPI } from "../utils/api";
 import styles from "../styles/Login.module.css";
 
 export default function Login() {
-  const [searchParams] = useSearchParams();
   const navigate = useNavigate();
   const { login } = useAuth();
-  const [role, setRole] = useState(searchParams.get("role") || "partner");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [loading, setLoading] = useState(false);
@@ -21,15 +19,12 @@ export default function Login() {
     setLoading(true);
 
     try {
-      const response =
-        role === "participant"
-          ? await authAPI.participantLogin(email, password)
-          : await authAPI.login(email, password, role);
+      const response = await authAPI.login(email, password);
       login(response.data.user, response.data.token);
       navigate(
-        role === "admin"
+        response.data.user.role === "admin"
           ? "/admin/dashboard"
-          : role === "participant"
+          : response.data.user.role === "participant"
             ? "/participant/dashboard"
             : "/partner/dashboard",
       );
@@ -56,33 +51,6 @@ export default function Login() {
             </p>
           </div>
 
-          <div className={styles["role-selector"]}>
-            <button
-              className={`${styles["role-btn"]} ${
-                role === "partner" ? styles["active"] : ""
-              }`}
-              onClick={() => setRole("partner")}
-            >
-              Partner Login
-            </button>
-            <button
-              className={`${styles["role-btn"]} ${
-                role === "admin" ? styles["active"] : ""
-              }`}
-              onClick={() => setRole("admin")}
-            >
-              Admin Login
-            </button>
-            <button
-              className={`${styles["role-btn"]} ${
-                role === "participant" ? styles["active"] : ""
-              }`}
-              onClick={() => setRole("participant")}
-            >
-              Participant Login
-            </button>
-          </div>
-
           {error && <div className="alert alert-danger">{error}</div>}
 
           <form onSubmit={handleSubmit} className={styles["login-form"]}>
@@ -98,16 +66,12 @@ export default function Login() {
             </div>
 
             <div className={styles["login-form-group"]}>
-              <label>
-                {role === "participant" ? "Aadhaar Number" : "Password"}
-              </label>
+              <label>Password</label>
               <input
-                type={role === "participant" ? "text" : "password"}
+                type="password"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
-                placeholder={
-                  role === "participant" ? "Enter 12-digit Aadhaar" : "••••••••"
-                }
+                placeholder="••••••••"
                 required
               />
             </div>
@@ -126,18 +90,16 @@ export default function Login() {
             </button>
           </form>
 
-          {role === "participant" && (
-            <div className={styles["login-footer"]}>
-              New Participant?{" "}
-              <button
-                type="button"
-                className={styles["participant-register-link"]}
-                onClick={() => navigate("/participant/register")}
-              >
-                Click here for Registration
-              </button>
-            </div>
-          )}
+          <div className={styles["login-footer"]}>
+            New Participant?{" "}
+            <button
+              type="button"
+              className={styles["participant-register-link"]}
+              onClick={() => navigate("/participant/register")}
+            >
+              Click here for Registration
+            </button>
+          </div>
 
           {/* <div className={styles["login-footer"]}>
             <div>

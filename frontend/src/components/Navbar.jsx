@@ -1,18 +1,60 @@
 import React, { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
-import { FiMenu, FiX, FiLogOut } from "react-icons/fi";
+import { FiMenu, FiUser, FiX } from "react-icons/fi";
 import styles from "../styles/Navbar.module.css";
+
+const isTokenExpired = (token) => {
+  if (typeof token !== "string") {
+    return true;
+  }
+
+  try {
+    const encodedPayload = token.split(".")[1];
+    if (!encodedPayload) {
+      return true;
+    }
+
+    const payload = JSON.parse(
+      window.atob(
+        encodedPayload.replace(/-/g, "+").replace(/_/g, "/").padEnd(
+          Math.ceil(encodedPayload.length / 4) * 4,
+          "=",
+        ),
+      ),
+    );
+    return typeof payload.exp !== "number" || payload.exp * 1000 <= Date.now();
+  } catch {
+    return true;
+  }
+};
 
 export default function Navbar() {
   const navigate = useNavigate();
-  const { isAuthenticated, user, logout } = useAuth();
+  const { isAuthenticated, user, token, logout } = useAuth();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
-  const handleLogout = () => {
-    logout();
-    navigate("/");
+  const handleAccountClick = () => {
     setMobileMenuOpen(false);
+
+    if (isTokenExpired(token)) {
+      logout();
+      return;
+    }
+
+    const dashboardPaths = {
+      admin: "/admin/dashboard",
+      participant: "/participant/dashboard",
+      partner: "/partner/dashboard",
+    };
+    const dashboardPath = dashboardPaths[user?.role];
+
+    if (!dashboardPath) {
+      logout();
+      return;
+    }
+
+    navigate(dashboardPath);
   };
 
   const toggleMenu = () => {
@@ -112,24 +154,16 @@ export default function Navbar() {
               </>
             ) : (
               <div className={styles["user-menu"]}>
-                <div className={styles["user-info"]}>
-                  <span className={styles["user-name"]}>
-                    {user?.contactPerson || user?.email}
-                  </span>
-                  <span className={styles["user-role"]}>
-                    {user?.role === "partner"
-                      ? "Partner"
-                      : user?.role === "participant"
-                        ? "Participant"
-                        : "Admin"}
-                  </span>
-                </div>
                 <button
-                  onClick={handleLogout}
-                  className={styles["logout-btn"]}
-                  title="Logout"
+                  type="button"
+                  className={styles["user-account"]}
+                  onClick={handleAccountClick}
+                  aria-label="Open account dashboard"
                 >
-                  <FiLogOut size={18} />
+                  <FiUser size={16} aria-hidden="true" />
+                  <span className={styles["user-name"]}>
+                    {user?.email || user?.contactPerson}
+                  </span>
                 </button>
               </div>
             )}

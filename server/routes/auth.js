@@ -94,6 +94,37 @@ function normalizeParticipantPayload(body) {
   };
 }
 
+function createParticipantLoginResponse(participant) {
+  const certificatesCount = (participant.trainings || []).filter(
+    (training) => training.certificateIssued,
+  ).length;
+  const token = jwt.sign(
+    {
+      participantId: participant._id,
+      email: participant.email,
+      role: "participant",
+    },
+    process.env.JWT_SECRET || "your_jwt_secret_key_change_this_in_production",
+    { expiresIn: "7d" },
+  );
+
+  return {
+    message: "Login successful",
+    token,
+    user: {
+      id: participant._id,
+      participantId: participant._id,
+      email: participant.email,
+      role: "participant",
+      fullName: participant.fullName,
+      phone: participant.phone,
+      aadhaarNumber: participant.aadhaarNumber,
+      organization: participant.organization,
+      certificatesCount,
+    },
+  };
+}
+
 // Register
 router.post("/register", async (req, res) => {
   try {
@@ -168,6 +199,13 @@ router.post("/participant-register", async (req, res) => {
       nearbyDistricts,
     } = normalizeParticipantPayload(req.body);
 
+    const participantPassword = String(req.body.password || "");
+    if (participantPassword.length < 8) {
+      return res
+        .status(400)
+        .json({ message: "Password must be at least 8 characters" });
+    }
+
     if (
       !fullName ||
       !aadhaarNumber ||
@@ -218,6 +256,7 @@ router.post("/participant-register", async (req, res) => {
       fullName,
       aadhaarNumber,
       email,
+      password: participantPassword,
       phone,
       dateOfBirth,
       gender,
@@ -254,16 +293,35 @@ router.post("/participant-register", async (req, res) => {
 // Login
 router.post("/login", async (req, res) => {
   try {
-    const { email, password, role } = req.body;
-    const user = await User.findOne({ email });
-    if (!user) {
+    const email = String(req.body.email || "")
+      .trim()
+      .toLowerCase();
+    const password = req.body.password;
+
+    if (!email || typeof password !== "string" || !password) {
+      return res
+        .status(400)
+        .json({ message: "Email and password are required" });
+    }
+
+    const [user, participant] = await Promise.all([
+      User.findOne({ email }),
+      Participant.findOne({ email }).select("+password"),
+    ]);
+
+    if ((user && participant) || (!user && !participant)) {
       return res.status(400).json({ message: "Invalid credentials" });
     }
 
-    if (user.role !== role) {
-      return res
-        .status(400)
-        .json({ message: `User role is ${user.role}, not ${role}` });
+    if (participant) {
+      if (
+        !participant.password ||
+        !(await participant.comparePassword(password))
+      ) {
+        return res.status(400).json({ message: "Invalid credentials" });
+      }
+
+      return res.json(createParticipantLoginResponse(participant));
     }
 
     const isPasswordValid = await user.comparePassword(password);
@@ -313,55 +371,33 @@ router.post("/login", async (req, res) => {
   }
 });
 
-// Participant login (email + Aadhaar)
+// Participant login (email + password)
 router.post("/participant-login", async (req, res) => {
   try {
-    const { email, aadhaarNumber } = req.body;
+    const email = String(req.body.email || "")
+      .trim()
+      .toLowerCase();
+    const password = req.body.password;
 
-    if (!email || !aadhaarNumber) {
+    if (!email || typeof password !== "string" || !password) {
       return res
         .status(400)
-        .json({ message: "Email and Aadhaar number are required" });
+        .json({ message: "Email and password are required" });
     }
 
-    const participant = await Participant.findOne({
-      email: email.toLowerCase(),
-      aadhaarNumber,
-    });
+    const participant = await Participant.findOne({ email }).select(
+      "+password",
+    );
 
-    if (!participant) {
+    if (
+      !participant ||
+      !participant.password ||
+      !(await participant.comparePassword(password))
+    ) {
       return res.status(400).json({ message: "Invalid credentials" });
     }
 
-    const certificatesCount = (participant.trainings || []).filter(
-      (t) => t.certificateIssued,
-    ).length;
-
-    const token = jwt.sign(
-      {
-        participantId: participant._id,
-        email: participant.email,
-        role: "participant",
-      },
-      process.env.JWT_SECRET || "your_jwt_secret_key_change_this_in_production",
-      { expiresIn: "7d" },
-    );
-
-    res.json({
-      message: "Login successful",
-      token,
-      user: {
-        id: participant._id,
-        participantId: participant._id,
-        email: participant.email,
-        role: "participant",
-        fullName: participant.fullName,
-        phone: participant.phone,
-        aadhaarNumber: participant.aadhaarNumber,
-        organization: participant.organization,
-        certificatesCount,
-      },
-    });
+    return res.json(createParticipantLoginResponse(participant));
   } catch (error) {
     console.error(error);
     res
@@ -517,6 +553,62 @@ router.get("/participant/profile", auth, async (req, res) => {
       message: "Failed to fetch participant profile",
       error: error.message,
     });
+  }
+});
+
+// Change participant password
+router.put("/participant/password", auth, async (req, res) => {
+  try {
+    if (req.user.role !== "participant") {
+      return res.status(403).json({ message: "Only participants can access" });
+    }
+
+    const { currentPassword, newPassword } = req.body;
+    if (
+      typeof currentPassword !== "string" ||
+      !currentPassword ||
+      typeof newPassword !== "string" ||
+      !newPassword
+    ) {
+      return res
+        .status(400)
+        .json({ message: "Current and new passwords are required" });
+    }
+
+    if (newPassword.length < 8) {
+      return res
+        .status(400)
+        .json({ message: "New password must be at least 8 characters" });
+    }
+
+    const participant = await Participant.findOne({
+      email: String(req.user.email || "").toLowerCase(),
+    }).select("+password");
+    if (!participant) {
+      return res.status(404).json({ message: "Participant not found" });
+    }
+
+    if (
+      !participant.password ||
+      !(await participant.comparePassword(currentPassword))
+    ) {
+      return res.status(400).json({ message: "Current password is incorrect" });
+    }
+
+    if (currentPassword === newPassword) {
+      return res
+        .status(400)
+        .json({ message: "New password must differ from current password" });
+    }
+
+    participant.password = newPassword;
+    await participant.save();
+
+    return res.json({ message: "Password changed successfully" });
+  } catch (error) {
+    res
+      .status(500)
+      .json({ message: "Failed to change password", error: error.message });
   }
 });
 

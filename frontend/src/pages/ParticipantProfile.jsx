@@ -1,5 +1,15 @@
 import React, { useEffect, useState } from "react";
-import { FiMenu, FiUser, FiMail, FiPhone, FiCalendar, FiMapPin } from "react-icons/fi";
+import {
+  FiCalendar,
+  FiEye,
+  FiEyeOff,
+  FiHash,
+  FiMail,
+  FiMapPin,
+  FiMenu,
+  FiPhone,
+  FiUser,
+} from "react-icons/fi";
 import Sidebar from "../components/Sidebar";
 import { participantAPI } from "../utils/api";
 import statesDistrictsData from "../data/statesDistricts.json";
@@ -9,6 +19,20 @@ export default function ParticipantProfile() {
   const [profile, setProfile] = useState(null);
   const [isEditing, setIsEditing] = useState(false);
   const [loading, setLoading] = useState(false);
+  const [changePasswordOpen, setChangePasswordOpen] = useState(false);
+  const [passwordLoading, setPasswordLoading] = useState(false);
+  const [passwordError, setPasswordError] = useState("");
+  const [passwordSuccess, setPasswordSuccess] = useState("");
+  const [passwordForm, setPasswordForm] = useState({
+    currentPassword: "",
+    newPassword: "",
+    confirmPassword: "",
+  });
+  const [visiblePasswords, setVisiblePasswords] = useState({
+    currentPassword: false,
+    newPassword: false,
+    confirmPassword: false,
+  });
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [formData, setFormData] = useState({
     fullName: "",
@@ -97,6 +121,71 @@ export default function ParticipantProfile() {
     }
   };
 
+  const handlePasswordSubmit = async (e) => {
+    e.preventDefault();
+    setPasswordError("");
+    setPasswordSuccess("");
+
+    if (passwordForm.newPassword.length < 8) {
+      setPasswordError("New password must be at least 8 characters.");
+      return;
+    }
+
+    if (passwordForm.newPassword !== passwordForm.confirmPassword) {
+      setPasswordError("New passwords do not match.");
+      return;
+    }
+
+    setPasswordLoading(true);
+    try {
+      await participantAPI.changePassword({
+        currentPassword: passwordForm.currentPassword,
+        newPassword: passwordForm.newPassword,
+      });
+      setPasswordSuccess("Password changed successfully.");
+      setChangePasswordOpen(false);
+      setPasswordForm({
+        currentPassword: "",
+        newPassword: "",
+        confirmPassword: "",
+      });
+      setVisiblePasswords({
+        currentPassword: false,
+        newPassword: false,
+        confirmPassword: false,
+      });
+    } catch (error) {
+      setPasswordError(
+        error.response?.data?.message || "Failed to change password.",
+      );
+    } finally {
+      setPasswordLoading(false);
+    }
+  };
+
+  const togglePasswordForm = () => {
+    setChangePasswordOpen((open) => !open);
+    setPasswordError("");
+    setPasswordSuccess("");
+    setPasswordForm({
+      currentPassword: "",
+      newPassword: "",
+      confirmPassword: "",
+    });
+    setVisiblePasswords({
+      currentPassword: false,
+      newPassword: false,
+      confirmPassword: false,
+    });
+  };
+
+  const togglePasswordVisibility = (field) => {
+    setVisiblePasswords((visible) => ({
+      ...visible,
+      [field]: !visible[field],
+    }));
+  };
+
   const getAvailableDistricts = () => {
     return districtsByState[formData.state] || [];
   };
@@ -106,10 +195,10 @@ export default function ParticipantProfile() {
       <div className={styles.layout}>
         <Sidebar role="participant" />
         <main className={styles.main}>
-          <header className={styles.topBar}>
+          <header className={`${styles.topBar} ${styles.profileTopBar}`}>
             <h1 className={styles.title}>My Profile</h1>
           </header>
-          <section className={styles.page}>
+          <section className={`${styles.page} ${styles.profilePage}`}>
             <p>Loading...</p>
           </section>
         </main>
@@ -121,7 +210,7 @@ export default function ParticipantProfile() {
     <div className={styles.layout}>
       <Sidebar role="participant" isOpen={sidebarOpen} onClose={() => setSidebarOpen(false)} />
       <main className={styles.main}>
-        <header className={styles.topBar}>
+        <header className={`${styles.topBar} ${styles.profileTopBar}`}>
           <button 
             className={styles.sidebarToggle}
             onClick={() => setSidebarOpen(!sidebarOpen)}
@@ -137,7 +226,7 @@ export default function ParticipantProfile() {
             {isEditing ? "Cancel" : "Edit Profile"}
           </button>
         </header>
-        <section className={styles.page}>
+        <section className={`${styles.page} ${styles.profilePage}`}>
           {isEditing ? (
             <div className={styles.profileFormContainer}>
               <form onSubmit={handleSubmit}>
@@ -332,7 +421,7 @@ export default function ParticipantProfile() {
 
                 <div className={styles.profileFieldCard}>
                   <div className={styles.profileFieldIcon}>
-                    👤
+                    <FiUser size={20} />
                   </div>
                   <div className={styles.profileFieldContent}>
                     <span className={styles.profileFieldName}>Gender</span>
@@ -352,7 +441,7 @@ export default function ParticipantProfile() {
 
                 <div className={styles.profileFieldCard}>
                   <div className={styles.profileFieldIcon}>
-                    📍
+                    <FiMapPin size={20} />
                   </div>
                   <div className={styles.profileFieldContent}>
                     <span className={styles.profileFieldName}>Nearby Districts</span>
@@ -366,7 +455,7 @@ export default function ParticipantProfile() {
 
                 <div className={styles.profileFieldCard}>
                   <div className={styles.profileFieldIcon}>
-                    🆔
+                    <FiHash size={20} />
                   </div>
                   <div className={styles.profileFieldContent}>
                     <span className={styles.profileFieldName}>Aadhaar Number</span>
@@ -376,6 +465,171 @@ export default function ParticipantProfile() {
               </div>
             </>
           )}
+
+          <div className={`${styles.profileFormContainer} ${styles.changePasswordSection}`}>
+            <h2 className={styles.profileFormSectionTitle}>Change Password</h2>
+            {passwordError && (
+              <p className={styles.passwordError} role="alert">
+                {passwordError}
+              </p>
+            )}
+            {passwordSuccess && (
+              <p className={styles.passwordSuccess} role="status">
+                {passwordSuccess}
+              </p>
+            )}
+
+            {changePasswordOpen ? (
+              <form onSubmit={handlePasswordSubmit}>
+                <div className={styles.formGridEnhanced}>
+                  <div className={styles.formGroupEnhanced}>
+                    <label htmlFor="currentPassword">Current Password</label>
+                    <div className={styles.passwordInputWrap}>
+                      <input
+                        id="currentPassword"
+                        name="currentPassword"
+                        type={visiblePasswords.currentPassword ? "text" : "password"}
+                        autoComplete="current-password"
+                        value={passwordForm.currentPassword}
+                        onChange={(e) =>
+                          setPasswordForm((form) => ({
+                            ...form,
+                            currentPassword: e.target.value,
+                          }))
+                        }
+                        required
+                      />
+                      <button
+                        type="button"
+                        className={styles.passwordVisibilityBtn}
+                        onClick={() =>
+                          togglePasswordVisibility("currentPassword")
+                        }
+                        aria-label={
+                          visiblePasswords.currentPassword
+                            ? "Hide current password"
+                            : "Show current password"
+                        }
+                        aria-pressed={visiblePasswords.currentPassword}
+                      >
+                        {visiblePasswords.currentPassword ? (
+                          <FiEyeOff aria-hidden="true" />
+                        ) : (
+                          <FiEye aria-hidden="true" />
+                        )}
+                      </button>
+                    </div>
+                  </div>
+                  <div className={styles.formGroupEnhanced}>
+                    <label htmlFor="newPassword">New Password</label>
+                    <div className={styles.passwordInputWrap}>
+                      <input
+                        id="newPassword"
+                        name="newPassword"
+                        type={visiblePasswords.newPassword ? "text" : "password"}
+                        autoComplete="new-password"
+                        minLength="8"
+                        value={passwordForm.newPassword}
+                        onChange={(e) =>
+                          setPasswordForm((form) => ({
+                            ...form,
+                            newPassword: e.target.value,
+                          }))
+                        }
+                        required
+                      />
+                      <button
+                        type="button"
+                        className={styles.passwordVisibilityBtn}
+                        onClick={() => togglePasswordVisibility("newPassword")}
+                        aria-label={
+                          visiblePasswords.newPassword
+                            ? "Hide new password"
+                            : "Show new password"
+                        }
+                        aria-pressed={visiblePasswords.newPassword}
+                      >
+                        {visiblePasswords.newPassword ? (
+                          <FiEyeOff aria-hidden="true" />
+                        ) : (
+                          <FiEye aria-hidden="true" />
+                        )}
+                      </button>
+                    </div>
+                  </div>
+                  <div className={styles.formGroupEnhanced}>
+                    <label htmlFor="confirmPassword">
+                      Confirm New Password
+                    </label>
+                    <div className={styles.passwordInputWrap}>
+                      <input
+                        id="confirmPassword"
+                        name="confirmPassword"
+                        type={
+                          visiblePasswords.confirmPassword ? "text" : "password"
+                        }
+                        autoComplete="new-password"
+                        minLength="8"
+                        value={passwordForm.confirmPassword}
+                        onChange={(e) =>
+                          setPasswordForm((form) => ({
+                            ...form,
+                            confirmPassword: e.target.value,
+                          }))
+                        }
+                        required
+                      />
+                      <button
+                        type="button"
+                        className={styles.passwordVisibilityBtn}
+                        onClick={() =>
+                          togglePasswordVisibility("confirmPassword")
+                        }
+                        aria-label={
+                          visiblePasswords.confirmPassword
+                            ? "Hide confirmation password"
+                            : "Show confirmation password"
+                        }
+                        aria-pressed={visiblePasswords.confirmPassword}
+                      >
+                        {visiblePasswords.confirmPassword ? (
+                          <FiEyeOff aria-hidden="true" />
+                        ) : (
+                          <FiEye aria-hidden="true" />
+                        )}
+                      </button>
+                    </div>
+                  </div>
+                </div>
+
+                <div className={styles.formActionsEnhanced}>
+                  <button
+                    type="button"
+                    className={styles.cancelBtn}
+                    onClick={togglePasswordForm}
+                    disabled={passwordLoading}
+                  >
+                    Cancel
+                  </button>
+                  <button
+                    type="submit"
+                    className={styles.submitBtnEnhanced}
+                    disabled={passwordLoading}
+                  >
+                    {passwordLoading ? "Updating..." : "Update Password"}
+                  </button>
+                </div>
+              </form>
+            ) : (
+              <button
+                type="button"
+                className={styles.submitBtnEnhanced}
+                onClick={togglePasswordForm}
+              >
+                Change Password
+              </button>
+            )}
+          </div>
         </section>
       </main>
     </div>
