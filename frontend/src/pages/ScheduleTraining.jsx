@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
+import { FiMenu } from "react-icons/fi";
 import Sidebar from "../components/Sidebar";
 import LocationMap from "../components/LocationMap";
 import { trainingAPI } from "../utils/api";
@@ -12,6 +13,7 @@ const stateList = statesDistrictsData.states;
 
 export default function ScheduleTraining() {
   const navigate = useNavigate();
+  const [sidebarOpen, setSidebarOpen] = useState(false);
   const [formData, setFormData] = useState({
     title: "",
     theme: "",
@@ -69,9 +71,20 @@ export default function ScheduleTraining() {
 
   return (
     <div className="layout-container">
-      <Sidebar role="partner" />
+      <Sidebar
+        role="partner"
+        isOpen={sidebarOpen}
+        onClose={() => setSidebarOpen(false)}
+      />
       <div className="main-content">
         <div className="top-nav">
+          <button
+            className="sidebar-toggle"
+            onClick={() => setSidebarOpen(!sidebarOpen)}
+            aria-label="Toggle sidebar"
+          >
+            <FiMenu size={24} />
+          </button>
           <h2 className="nav-title">Schedule Training</h2>
         </div>
 
@@ -285,14 +298,7 @@ export default function ScheduleTraining() {
                     Trainer Details
                   </h3>
 
-                  <div
-                    style={{
-                      display: "grid",
-                      gridTemplateColumns: "1fr 1fr 1fr",
-                      gap: "20px",
-                      marginBottom: "20px",
-                    }}
-                  >
+                  <div className={styles["trainer-details-fields"]}>
                     <div className={styles["form-group"]}>
                       <label>Trainer Name</label>
                       <input
@@ -327,14 +333,7 @@ export default function ScheduleTraining() {
                     </div>
                   </div>
 
-                  <div
-                    style={{
-                      display: "grid",
-                      gridTemplateColumns: "1fr 1fr 0.7fr",
-                      gap: "20px",
-                      marginBottom: "20px",
-                    }}
-                  >
+                  <div className={styles["trainer-participants-count"]}>
                     <div className={styles["form-group"]}>
                       <label>Max Participants Count</label>
                       <input

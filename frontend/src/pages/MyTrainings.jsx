@@ -4,15 +4,18 @@ import {
   FiEdit2,
   FiEye,
   FiSearch,
+  FiFilter,
   FiMenu,
   FiSend,
   FiXCircle,
+  FiX,
 } from "react-icons/fi";
 import { useAuth } from "../context/AuthContext";
 import Sidebar from "../components/Sidebar";
 import { trainingAPI } from "../utils/api";
 import themeOptions from "../data/themes.json";
 import statesDistricts from "../data/statesDistricts.json";
+import styles from "../styles/MyTrainings.module.css";
 
 const ITEMS_PER_PAGE = 10;
 
@@ -26,6 +29,7 @@ export default function MyTrainings() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
   const [sidebarOpen, setSidebarOpen] = useState(false);
+  const [showMobileFilters, setShowMobileFilters] = useState(false);
   const [showOtherPartnersTrainings, setShowOtherPartnersTrainings] =
     useState(false);
   const [otherPartnersTrainings, setOtherPartnersTrainings] = useState([]);
@@ -35,6 +39,9 @@ export default function MyTrainings() {
   const [filterDistrict, setFilterDistrict] = useState("all");
   const [showLocationOverlay, setShowLocationOverlay] = useState(false);
   const locationRef = useRef(null);
+  const mobileFilterButtonRef = useRef(null);
+  const mobileFilterCloseButtonRef = useRef(null);
+  const mobileFilterSheetRef = useRef(null);
 
   const availableDistricts = (() => {
     if (filterState === "all") {
@@ -97,6 +104,50 @@ export default function MyTrainings() {
     document.addEventListener("mousedown", handler);
     return () => document.removeEventListener("mousedown", handler);
   }, [showLocationOverlay]);
+
+  useEffect(() => {
+    if (!showMobileFilters) {
+      return;
+    }
+
+    const previousBodyOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    mobileFilterCloseButtonRef.current?.focus();
+
+    const handleMobileFilterKeyDown = (event) => {
+      if (event.key === "Escape") {
+        setShowMobileFilters(false);
+        return;
+      }
+
+      if (event.key === "Tab") {
+        const focusableElements =
+          mobileFilterSheetRef.current?.querySelectorAll(
+            'button:not(:disabled), input:not(:disabled), select:not(:disabled)',
+          );
+        if (!focusableElements?.length) {
+          return;
+        }
+
+        const firstElement = focusableElements[0];
+        const lastElement = focusableElements[focusableElements.length - 1];
+        if (event.shiftKey && document.activeElement === firstElement) {
+          event.preventDefault();
+          lastElement.focus();
+        } else if (!event.shiftKey && document.activeElement === lastElement) {
+          event.preventDefault();
+          firstElement.focus();
+        }
+      }
+    };
+
+    document.addEventListener("keydown", handleMobileFilterKeyDown);
+    return () => {
+      document.body.style.overflow = previousBodyOverflow;
+      document.removeEventListener("keydown", handleMobileFilterKeyDown);
+      mobileFilterButtonRef.current?.focus();
+    };
+  }, [showMobileFilters]);
 
   useEffect(() => {
     filterTrainings();
@@ -257,6 +308,65 @@ export default function MyTrainings() {
     }
   };
 
+  const clearAllFilters = () => {
+    setSearchTerm("");
+    setShowOtherPartnersTrainings(false);
+    setFilterTheme("all");
+    setFilterState("all");
+    setFilterDistrict("all");
+    setFilterUpcoming(false);
+  };
+
+  const activeFilterChips = [];
+  if (searchTerm.trim()) {
+    activeFilterChips.push({
+      key: "search",
+      label: `Search: ${searchTerm}`,
+      onClear: () => setSearchTerm(""),
+    });
+  }
+  if (showOtherPartnersTrainings) {
+    activeFilterChips.push({
+      key: "other-partners",
+      label: "Other partners",
+      onClear: () => setShowOtherPartnersTrainings(false),
+    });
+  }
+  if (filterTheme !== "all") {
+    const selectedTheme =
+      themeOptions.find((theme) => theme.value === filterTheme)?.label ||
+      filterTheme;
+    activeFilterChips.push({
+      key: "theme",
+      label: `Theme: ${selectedTheme}`,
+      onClear: () => setFilterTheme("all"),
+    });
+  }
+  if (filterState !== "all") {
+    activeFilterChips.push({
+      key: "state",
+      label: `State: ${filterState}`,
+      onClear: () => {
+        setFilterState("all");
+        setFilterDistrict("all");
+      },
+    });
+  }
+  if (filterDistrict !== "all") {
+    activeFilterChips.push({
+      key: "district",
+      label: `District: ${filterDistrict}`,
+      onClear: () => setFilterDistrict("all"),
+    });
+  }
+  if (filterUpcoming) {
+    activeFilterChips.push({
+      key: "upcoming",
+      label: "Upcoming",
+      onClear: () => setFilterUpcoming(false),
+    });
+  }
+
   return (
     <div className="layout-container">
       <Sidebar
@@ -273,17 +383,7 @@ export default function MyTrainings() {
           >
             <FiMenu size={24} />
           </button>
-          <h2 className="nav-title">
-            My Trainings - {user?.organizationName || "[Organization Name]"}
-          </h2>
-          <div className="nav-right">
-            <div className="user-profile">
-              <div className="user-avatar">
-                {user?.contactPerson?.[0]?.toUpperCase()}
-              </div>
-              <span>Partner</span>
-            </div>
-          </div>
+          <h2 className="nav-title">My Trainings</h2>
         </div>
 
         <div className="page-content">
@@ -296,16 +396,180 @@ export default function MyTrainings() {
           >
             {error && <div className="alert alert-danger">{error}</div>}
 
-            {/* Search + Filters (single row) */}
-            <div
-              style={{
-                marginBottom: "20px",
-                display: "flex",
-                gap: "10px",
-                alignItems: "center",
-                flexWrap: "nowrap",
-              }}
-            >
+            <div className={styles.mobileFilterExperience}>
+              <div className={styles.mobileFilterToolbar}>
+                <div className={styles.mobileSearchField}>
+                  <FiSearch aria-hidden="true" />
+                  <input
+                    type="text"
+                    placeholder="Search trainings..."
+                    aria-label="Search trainings"
+                    value={searchTerm}
+                    onChange={(e) => setSearchTerm(e.target.value)}
+                  />
+                </div>
+                <button
+                  ref={mobileFilterButtonRef}
+                  type="button"
+                  className={styles.mobileFilterButton}
+                  onClick={() => setShowMobileFilters(true)}
+                  aria-expanded={showMobileFilters}
+                  aria-controls="my-trainings-mobile-filters"
+                >
+                  <FiFilter aria-hidden="true" />
+                  <span>Filters</span>
+                  {activeFilterChips.length > 0 && (
+                    <span className={styles.mobileFilterCount}>
+                      {activeFilterChips.length}
+                    </span>
+                  )}
+                </button>
+              </div>
+
+              {activeFilterChips.length > 0 && (
+                <div className={styles.activeFilterChips}>
+                  {activeFilterChips.map((chip) => (
+                    <button
+                      key={chip.key}
+                      type="button"
+                      className={styles.activeFilterChip}
+                      onClick={chip.onClear}
+                      aria-label={`Remove ${chip.label} filter`}
+                    >
+                      <span>{chip.label}</span>
+                      <FiX aria-hidden="true" />
+                    </button>
+                  ))}
+                </div>
+              )}
+            </div>
+
+            {showMobileFilters && (
+              <div className={styles.mobileFilterOverlay}>
+                <button
+                  type="button"
+                  className={styles.mobileFilterBackdrop}
+                  onClick={() => setShowMobileFilters(false)}
+                  aria-label="Close filters"
+                />
+                <section
+                  id="my-trainings-mobile-filters"
+                  ref={mobileFilterSheetRef}
+                  className={styles.mobileFilterSheet}
+                  role="dialog"
+                  aria-modal="true"
+                  aria-labelledby="my-trainings-mobile-filters-title"
+                >
+                  <header className={styles.mobileFilterHeader}>
+                    <h2 id="my-trainings-mobile-filters-title">Filters</h2>
+                    <div className={styles.mobileFilterHeaderActions}>
+                      <button
+                        type="button"
+                        className={styles.clearFiltersButton}
+                        onClick={clearAllFilters}
+                        disabled={activeFilterChips.length === 0}
+                      >
+                        Clear all
+                      </button>
+                      <button
+                        ref={mobileFilterCloseButtonRef}
+                        type="button"
+                        className={styles.closeFiltersButton}
+                        onClick={() => setShowMobileFilters(false)}
+                        aria-label="Close filters"
+                      >
+                        <FiX aria-hidden="true" />
+                      </button>
+                    </div>
+                  </header>
+
+                  <div className={styles.mobileFilterFields}>
+                    <label className={styles.mobileFilterToggle}>
+                      <input
+                        type="checkbox"
+                        checked={showOtherPartnersTrainings}
+                        onChange={(e) =>
+                          setShowOtherPartnersTrainings(e.target.checked)
+                        }
+                      />
+                      <span>Show other partners&apos; trainings</span>
+                    </label>
+
+                    <div className={styles.mobileFilterField}>
+                      <label htmlFor="mobile-theme-filter">Theme</label>
+                      <select
+                        id="mobile-theme-filter"
+                        value={filterTheme}
+                        onChange={(e) => setFilterTheme(e.target.value)}
+                      >
+                        <option value="all">All themes</option>
+                        {themeOptions.map((theme) => (
+                          <option key={theme.value} value={theme.value}>
+                            {theme.label}
+                          </option>
+                        ))}
+                      </select>
+                    </div>
+
+                    <div className={styles.mobileFilterField}>
+                      <label htmlFor="mobile-state-filter">State</label>
+                      <select
+                        id="mobile-state-filter"
+                        value={filterState}
+                        onChange={(e) => {
+                          setFilterState(e.target.value);
+                          setFilterDistrict("all");
+                        }}
+                      >
+                        <option value="all">All states</option>
+                        {statesDistricts.states.map((state) => (
+                          <option key={state.value} value={state.label}>
+                            {state.label}
+                          </option>
+                        ))}
+                      </select>
+                    </div>
+
+                    <div className={styles.mobileFilterField}>
+                      <label htmlFor="mobile-district-filter">District</label>
+                      <select
+                        id="mobile-district-filter"
+                        value={filterDistrict}
+                        onChange={(e) => setFilterDistrict(e.target.value)}
+                      >
+                        <option value="all">All districts</option>
+                        {availableDistricts.map((district) => (
+                          <option key={district} value={district}>
+                            {district}
+                          </option>
+                        ))}
+                      </select>
+                    </div>
+
+                    <label className={styles.mobileFilterToggle}>
+                      <input
+                        type="checkbox"
+                        checked={filterUpcoming}
+                        onChange={(e) => setFilterUpcoming(e.target.checked)}
+                      />
+                      <span>Upcoming trainings only</span>
+                    </label>
+                  </div>
+
+                  <footer className={styles.mobileFilterFooter}>
+                    <button
+                      type="button"
+                      onClick={() => setShowMobileFilters(false)}
+                    >
+                      Done
+                    </button>
+                  </footer>
+                </section>
+              </div>
+            )}
+
+            {/* Search + Filters (desktop) */}
+            <div className={styles.desktopFilterToolbar}>
               <div style={{ position: "relative", flex: "0 1 40%" }}>
                 <FiSearch
                   style={{

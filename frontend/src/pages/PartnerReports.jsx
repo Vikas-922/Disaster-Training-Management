@@ -150,11 +150,11 @@ export default function PartnerReports() {
           >
             <FiMenu size={24} />
           </button>
-          <h2 className="nav-title">Reports & Analytics</h2>
+          <h2 className="nav-title">Reports</h2>
           <div className="nav-right">
             <button className={styles["export-btn"]} onClick={handleExport}>
               <FiDownload size={16} />
-              Export as Excel
+              Excel
             </button>
           </div>
         </div>

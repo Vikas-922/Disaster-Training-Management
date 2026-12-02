@@ -530,14 +530,7 @@ export default function AddTraining() {
                     Resource Person(s)
                   </h3>
 
-                  <div
-                    style={{
-                      display: "grid",
-                      gridTemplateColumns: "1fr 1fr 0.7fr",
-                      gap: "20px",
-                      marginBottom: "20px",
-                    }}
-                  >
+                  <div className={styles["resource-person-fields"]}>
                     <div className={styles["form-group"]}>
                       <label>Trainer Name</label>
                       <input

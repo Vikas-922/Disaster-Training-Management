@@ -1,0 +1,260 @@
+.desktopFilterToolbar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: nowrap;
+  margin-bottom: 20px;
+}
+
+.mobileFilterExperience {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  .desktopFilterToolbar {
+    display: none;
+  }
+
+  .mobileFilterExperience {
+    display: block;
+    margin-bottom: 20px;
+  }
+
+  .mobileFilterToolbar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .mobileSearchField {
+    position: relative;
+    flex: 1;
+    min-width: 0;
+  }
+
+  .mobileSearchField svg {
+    position: absolute;
+    top: 50%;
+    left: 12px;
+    transform: translateY(-50%);
+    color: #64748b;
+  }
+
+  .mobileSearchField input {
+    width: 100%;
+    min-width: 0;
+    height: 44px;
+    padding: 0 12px 0 36px;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    font: inherit;
+    font-size: 14px;
+  }
+
+  .mobileFilterButton {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    min-height: 44px;
+    padding: 0 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    background: #fff;
+    color: #1f2937;
+    font: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    white-space: nowrap;
+    cursor: pointer;
+  }
+
+  .mobileFilterCount {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 20px;
+    height: 20px;
+    padding: 0 5px;
+    border-radius: 999px;
+    background: #2563eb;
+    color: #fff;
+    font-size: 12px;
+  }
+
+  .activeFilterChips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin-top: 10px;
+  }
+
+  .activeFilterChip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    max-width: 100%;
+    min-height: 32px;
+    padding: 4px 9px;
+    border: 1px solid #bfdbfe;
+    border-radius: 999px;
+    background: #eff6ff;
+    color: #1e3a8a;
+    font: inherit;
+    font-size: 12px;
+    cursor: pointer;
+  }
+
+  .activeFilterChip span {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .mobileFilterOverlay {
+    position: fixed;
+    inset: 0;
+    z-index: 1300;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+  }
+
+  .mobileFilterBackdrop {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    border: 0;
+    background: rgba(15, 23, 42, 0.48);
+  }
+
+  .mobileFilterSheet {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    width: min(100%, 560px);
+    max-height: min(85vh, 680px);
+    overflow: hidden;
+    border-radius: 18px 18px 0 0;
+    background: #fff;
+    box-shadow: 0 -12px 36px rgba(15, 23, 42, 0.2);
+  }
+
+  .mobileFilterHeader {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 16px 18px;
+    border-bottom: 1px solid #e5e7eb;
+  }
+
+  .mobileFilterHeader h2 {
+    margin: 0;
+    color: #111827;
+    font-size: 18px;
+  }
+
+  .mobileFilterHeaderActions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .clearFiltersButton,
+  .closeFiltersButton {
+    min-height: 40px;
+    border: 0;
+    border-radius: 8px;
+    cursor: pointer;
+  }
+
+  .clearFiltersButton {
+    padding: 0 10px;
+    background: transparent;
+    color: #2563eb;
+    font: inherit;
+    font-size: 13px;
+    font-weight: 600;
+  }
+
+  .clearFiltersButton:disabled {
+    color: #9ca3af;
+    cursor: default;
+  }
+
+  .closeFiltersButton {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    background: #f3f4f6;
+    color: #374151;
+    font-size: 18px;
+  }
+
+  .mobileFilterFields {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    overflow-y: auto;
+    padding: 18px;
+  }
+
+  .mobileFilterField {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .mobileFilterField label,
+  .mobileFilterToggle {
+    color: #374151;
+    font-size: 13px;
+    font-weight: 600;
+  }
+
+  .mobileFilterField select {
+    width: 100%;
+    min-height: 44px;
+    padding: 0 12px;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    background: #fff;
+    color: #1f2937;
+    font: inherit;
+    font-size: 14px;
+  }
+
+  .mobileFilterToggle {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 44px;
+  }
+
+  .mobileFilterToggle input {
+    width: 18px;
+    height: 18px;
+    margin: 0;
+  }
+
+  .mobileFilterFooter {
+    padding: 12px 18px calc(12px + env(safe-area-inset-bottom));
+    border-top: 1px solid #e5e7eb;
+  }
+
+  .mobileFilterFooter button {
+    width: 100%;
+    min-height: 44px;
+    border: 0;
+    border-radius: 8px;
+    background: #2563eb;
+    color: #fff;
+    font: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+}

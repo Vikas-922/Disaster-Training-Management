@@ -44,6 +44,27 @@
   grid-template-columns: repeat(3, 1fr);
 }
 
+.resource-person-fields {
+  display: grid;
+  grid-template-columns: 1fr 1fr 0.7fr;
+  gap: 20px;
+  margin-bottom: 20px;
+}
+
+.trainer-details-fields {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  margin-bottom: 20px;
+}
+
+.trainer-participants-count {
+  display: grid;
+  grid-template-columns: 1fr 1fr 0.7fr;
+  gap: 20px;
+  margin-bottom: 20px;
+}
+
 .form-group {
   display: flex;
   flex-direction: column;
@@ -335,6 +356,15 @@
   }
 
   .form-row.three-col {
+    grid-template-columns: 1fr;
+  }
+
+  .resource-person-fields {
+    grid-template-columns: 1fr;
+  }
+
+  .trainer-details-fields,
+  .trainer-participants-count {
     grid-template-columns: 1fr;
   }
 

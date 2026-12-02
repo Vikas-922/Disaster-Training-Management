@@ -854,8 +854,8 @@ export default function PartnerDashboard() {
         isOpen={sidebarOpen}
         onClose={() => setSidebarOpen(false)}
       />
-      <div className="main-content">
-        <div className="top-nav">
+      <div className={`main-content ${styles["partner-main-content"]}`}>
+        <div className={`top-nav ${styles["partner-top-nav"]}`}>
           <button
             className="sidebar-toggle"
             onClick={() => setSidebarOpen(!sidebarOpen)}
@@ -863,9 +863,6 @@ export default function PartnerDashboard() {
           >
             <FiMenu size={24} />
           </button>
-          <h2 className="nav-title">
-            Partner Dashboard - {user?.organizationName}
-          </h2>
           <div className="nav-right">
             <button
               type="button"
@@ -883,12 +880,6 @@ export default function PartnerDashboard() {
                 Training Updates
               </span>
             </button>
-            <div className="user-profile">
-              <div className="user-avatar">
-                {user?.contactPerson?.[0]?.toUpperCase()}
-              </div>
-              <span>{user?.contactPerson}</span>
-            </div>
           </div>
         </div>
 

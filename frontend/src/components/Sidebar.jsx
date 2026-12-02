@@ -1,5 +1,6 @@
 import React from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
+import { createPortal } from "react-dom";
 import {
   FiBarChart2,
   FiPlus,
@@ -136,6 +137,17 @@ export default function Sidebar({ role, isOpen, onClose }) {
 
   return (
     <aside className={`sidebar ${isOpen ? "active" : ""}`}>
+      {isOpen &&
+        onClose &&
+        createPortal(
+          <button
+            type="button"
+            className="sidebar-backdrop"
+            onClick={onClose}
+            aria-label="Close navigation menu"
+          />,
+          document.body,
+        )}
       <div className="sidebar-logo">
         <img src="/ndma-logo.png" alt="Logo" />
         <div className="sidebar-title">
@@ -162,11 +174,26 @@ export default function Sidebar({ role, isOpen, onClose }) {
             </Link>
           </li>
         ))}
+        {role === "partner" && (
+          <>
+            <li className="sidebar-partner-organization">
+              {user?.organizationName}
+            </li>
+            <li className="sidebar-partner-profile-item">
+              <div className="user-profile sidebar-partner-profile">
+                <div className="user-avatar">
+                  {user?.contactPerson?.[0]?.toUpperCase()}
+                </div>
+                <span>{user?.contactPerson}</span>
+              </div>
+            </li>
+          </>
+        )}
         <li
           style={{
-            marginTop: "40px",
+            // marginTop: "40px",
             borderTop: "1px solid rgba(255,255,255,0.1)",
-            paddingTop: "20px",
+            // paddingTop: "20px",
           }}
         >
           <button

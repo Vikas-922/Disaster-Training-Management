@@ -57,6 +57,18 @@
   overflow-x: auto;
 }
 
+.partner-main-content {
+  padding-top: 70px;
+}
+
+.partner-top-nav {
+  position: fixed;
+  top: 0;
+  left: 200px;
+  right: 0;
+  z-index: 1100;
+}
+
 .action-buttons {
   display: flex;
   gap: 8px;
@@ -183,7 +195,15 @@
 
 @media (max-width: 768px) {
   .dashboard-stats {
-    grid-template-columns: 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .partner-main-content {
+    padding-top: 64px;
+  }
+
+  .partner-top-nav {
+    left: 0;
   }
 
   .search-bar {
@@ -196,6 +216,32 @@
 
   .dashboard-table {
     font-size: 12px;
+  }
+}
+
+@media (max-width: 480px) {
+  .dashboard-stats {
+    gap: 12px;
+  }
+
+  .stat-card-new {
+    min-width: 0;
+    gap: 8px;
+    padding: 10px;
+  }
+
+  .stat-icon-new {
+    width: 40px;
+    height: 40px;
+  }
+
+  .stat-number-new {
+    font-size: 22px;
+  }
+
+  .stat-label-new {
+    font-size: 11px;
+    line-height: 1.3;
   }
 }
 
@@ -652,7 +698,7 @@
 
   .map-header-actions {
     width: 100%;
-    justify-content: space-between;
+    justify-content: flex-end;
   }
 
   .map-legend {
@@ -1208,5 +1254,30 @@
 
   .recommendation-panel {
     max-height: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .map-title,
+  .map-title h3 {
+    font-size: 16px;
+  }
+
+  .recommendation-section {
+    padding: 0.75rem;
+  }
+
+  .recommendation-grid {
+    flex: none;
+    overflow: visible;
+  }
+
+  .activity-item {
+    gap: 0.65rem;
+    padding: 0.85rem 1rem;
+  }
+
+  .activity-time {
+    font-size: 0.72rem;
   }
 }

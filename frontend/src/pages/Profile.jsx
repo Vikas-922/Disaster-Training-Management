@@ -3,7 +3,7 @@ import { FiMenu } from "react-icons/fi";
 import { useAuth } from "../context/AuthContext";
 import Sidebar from "../components/Sidebar";
 import { FiEye, FiEyeOff } from "react-icons/fi";
-import styles from "../styles/Dashboard.module.css";
+import styles from "../styles/Profile.module.css";
 import statesDistrictsData from "../data/statesDistricts.json";
 
 export default function Profile() {
@@ -159,20 +159,7 @@ export default function Profile() {
           >
             <FiMenu size={24} />
           </button>
-          <h2 className="nav-title">
-            Partner Profile Settings -{" "}
-            {user?.organizationName || "[Organization Name]"}
-          </h2>
-          <div className="nav-right">
-            <div className="user-profile">
-              <div className="user-avatar">
-                {user?.contactPerson?.[0]?.toUpperCase()}
-              </div>
-              <span>
-                Partner ({getOrganizationTypeLabel(user?.organizationType)})
-              </span>
-            </div>
-          </div>
+          <h2 className="nav-title">Profile</h2>
         </div>
 
         <div className="page-content">
@@ -228,14 +215,7 @@ export default function Profile() {
             </h3>
 
             <form onSubmit={handleSaveOrgChanges}>
-              <div
-                style={{
-                  display: "grid",
-                  gridTemplateColumns: "1fr 1fr 1fr",
-                  gap: "16px",
-                  marginBottom: "16px",
-                }}
-              >
+              <div className={styles.profileFieldsGrid}>
                 <div>
                   <label
                     style={{
@@ -319,14 +299,7 @@ export default function Profile() {
                 </div>
               </div>
 
-              <div
-                style={{
-                  display: "grid",
-                  gridTemplateColumns: "1fr 1fr 1fr",
-                  gap: "16px",
-                  marginBottom: "16px",
-                }}
-              >
+              <div className={styles.profileFieldsGrid}>
                 <div>
                   <label
                     style={{
@@ -456,6 +429,7 @@ export default function Profile() {
               <button
                 type="submit"
                 disabled={loading}
+                className={styles.profileSubmitButton}
                 style={{
                   backgroundColor: "#2563eb",
                   color: "white",
@@ -493,14 +467,7 @@ export default function Profile() {
             </h3>
 
             <form onSubmit={handleUpdatePassword}>
-              <div
-                style={{
-                  display: "grid",
-                  gridTemplateColumns: "1fr 1fr 1fr",
-                  gap: "16px",
-                  marginBottom: "16px",
-                }}
-              >
+              <div className={styles.profileFieldsGrid}>
                 <div>
                   <label
                     style={{
@@ -670,6 +637,7 @@ export default function Profile() {
               <button
                 type="submit"
                 disabled={loading}
+                className={styles.profileSubmitButton}
                 style={{
                   backgroundColor: "#2563eb",
                   color: "white",
