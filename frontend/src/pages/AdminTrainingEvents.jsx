@@ -58,10 +58,6 @@ const AdminTrainingEvents = () => {
     try {
       setLoading(true);
       const response = await trainingAPI.getAll({ limit: 100 });
-      console.log(
-        "API Response - Total trainings returned:",
-        response.data.trainings?.length,
-      );
       setTrainings(response.data.trainings || []);
       setFilteredTrainings(response.data.trainings || []);
     } catch (error) {
@@ -234,148 +230,160 @@ const AdminTrainingEvents = () => {
 
   return (
     <div className={styles.layout}>
-      <Sidebar role="admin" isOpen={sidebarOpen} onClose={() => setSidebarOpen(false)} />
+      <Sidebar
+        role="admin"
+        isOpen={sidebarOpen}
+        onClose={() => setSidebarOpen(false)}
+      />
       <div className={styles.container}>
-        <div className={styles.header}>
-          {/* <button 
+        <div className={styles.topBar}>
+          <button
+            type="button"
             className={styles.sidebarToggle}
-            onClick={() => setSidebarOpen(!sidebarOpen)}
+            onClick={() => setSidebarOpen((open) => !open)}
             aria-label="Toggle sidebar"
           >
             <FiMenu size={24} />
-          </button> */}
-          <h1>Training Events List</h1>
+          </button>
+          <h1 className={styles.topBarTitle}>Training Events</h1>
         </div>
 
-        {/* Filters and Search */}
-        <div className={styles.filtersRow}>
-          <div className={styles.searchBox}>
-            <FiSearch className={styles.searchIcon} />
-            <input
-              type="text"
-              placeholder="Search..."
-              value={searchTerm}
-              onChange={(e) => setSearchTerm(e.target.value)}
-            />
-          </div>
-
-          <div className={styles.filterGroup}>
-            <label>Status:</label>
-            <select
-              value={filters.status}
-              onChange={(e) =>
-                setFilters((prev) => ({ ...prev, status: e.target.value }))
-              }
-            >
-              {statuses.map((status) => (
-                <option key={status} value={status}>
-                  {status.charAt(0).toUpperCase() + status.slice(1)}
-                </option>
-              ))}
-            </select>
-          </div>
-
-          <div className={styles.filterGroup}>
-            <label>Theme:</label>
-            <select
-              value={filters.theme}
-              onChange={(e) =>
-                setFilters((prev) => ({ ...prev, theme: e.target.value }))
-              }
-            >
-              <option value="all">All Themes</option>
-              {themeOptions.map((theme) => (
-                <option key={theme.value} value={theme.value}>
-                  {theme.label}
-                </option>
-              ))}
-            </select>
-          </div>
-        </div>
-
-        {loading ? (
-          <div className={styles.loadingState}>
-            <p>Loading training events...</p>
-          </div>
-        ) : (
-          <>
-            <div className={styles.tableWrapper}>
-              <table className={styles.table}>
-                <thead>
-                  <tr>
-                    <th>Event Name</th>
-                    <th>Date</th>
-                    <th>Location</th>
-                    <th>Organizer</th>
-                    <th>Status</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {paginatedTrainings.length > 0 ? (
-                    paginatedTrainings.map((training) => (
-                      <tr
-                        key={training._id}
-                        onClick={() => handleRowClick(training._id)}
-                        className={styles.tableRow}
-                      >
-                        <td>{training.title}</td>
-                        <td>
-                          {training.startDate && training.endDate
-                            ? `${formatDate(training.startDate)} - ${formatDate(
-                                training.endDate,
-                              )}`
-                            : "N/A"}
-                        </td>
-                        <td>
-                          {training.location?.city}, {training.location?.state}
-                        </td>
-                        <td>{training.partnerId?.organizationName || "N/A"}</td>
-                        <td>
-                          <span
-                            className={getStatusBadgeClass(training.status)}
-                          >
-                            {training.status?.charAt(0).toUpperCase() +
-                              training.status?.slice(1)}
-                          </span>
-                        </td>
-                      </tr>
-                    ))
-                  ) : (
-                    <tr>
-                      <td colSpan="5" className={styles.noData}>
-                        No training events found
-                      </td>
-                    </tr>
-                  )}
-                </tbody>
-              </table>
+        <main className={styles.mainContent}>
+          <div className={styles.filtersRow}>
+            <div className={styles.searchBox}>
+              <FiSearch className={styles.searchIcon} />
+              <input
+                type="text"
+                placeholder="Search trainings..."
+                aria-label="Search training events"
+                value={searchTerm}
+                onChange={(e) => setSearchTerm(e.target.value)}
+              />
             </div>
 
-            {totalPages > 1 && (
-              <div className={styles.pagination}>
-                <button
-                  disabled={currentPage === 1}
-                  onClick={() => setCurrentPage(currentPage - 1)}
-                  className={styles.pageButton}
-                >
-                  <FiChevronLeft /> Previous
-                </button>
+            <div className={styles.filterGroup}>
+              <label htmlFor="training-status-filter">Status</label>
+              <select
+                id="training-status-filter"
+                value={filters.status}
+                onChange={(e) =>
+                  setFilters((prev) => ({ ...prev, status: e.target.value }))
+                }
+              >
+                {statuses.map((status) => (
+                  <option key={status} value={status}>
+                    {status.charAt(0).toUpperCase() + status.slice(1)}
+                  </option>
+                ))}
+              </select>
+            </div>
 
-                <span className={styles.pageInfo}>
-                  Page {currentPage} of {totalPages}
-                </span>
+            <div className={styles.filterGroup}>
+              <label htmlFor="training-theme-filter">Theme</label>
+              <select
+                id="training-theme-filter"
+                value={filters.theme}
+                onChange={(e) =>
+                  setFilters((prev) => ({ ...prev, theme: e.target.value }))
+                }
+              >
+                <option value="all">All Themes</option>
+                {themeOptions.map((theme) => (
+                  <option key={theme.value} value={theme.value}>
+                    {theme.label}
+                  </option>
+                ))}
+              </select>
+            </div>
+          </div>
 
-                <button
-                  disabled={currentPage === totalPages}
-                  onClick={() => setCurrentPage(currentPage + 1)}
-                  className={styles.pageButton}
-                >
-                  Next <FiChevronRight />
-                </button>
+          {loading ? (
+            <div className={styles.loadingState}>
+              <p>Loading training events...</p>
+            </div>
+          ) : (
+            <>
+              <div className={styles.tableWrapper}>
+                <table className={styles.table}>
+                  <thead>
+                    <tr>
+                      <th>Event Name</th>
+                      <th>Date</th>
+                      <th>Location</th>
+                      <th>Organizer</th>
+                      <th>Status</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {paginatedTrainings.length > 0 ? (
+                      paginatedTrainings.map((training) => (
+                        <tr
+                          key={training._id}
+                          onClick={() => handleRowClick(training._id)}
+                          className={styles.tableRow}
+                        >
+                          <td>{training.title}</td>
+                          <td>
+                            {training.startDate && training.endDate
+                              ? `${formatDate(training.startDate)} - ${formatDate(
+                                  training.endDate,
+                                )}`
+                              : "N/A"}
+                          </td>
+                          <td>
+                            {training.location?.city},{" "}
+                            {training.location?.state}
+                          </td>
+                          <td>
+                            {training.partnerId?.organizationName || "N/A"}
+                          </td>
+                          <td>
+                            <span
+                              className={getStatusBadgeClass(training.status)}
+                            >
+                              {training.status?.charAt(0).toUpperCase() +
+                                training.status?.slice(1)}
+                            </span>
+                          </td>
+                        </tr>
+                      ))
+                    ) : (
+                      <tr>
+                        <td colSpan="5" className={styles.noData}>
+                          No training events found
+                        </td>
+                      </tr>
+                    )}
+                  </tbody>
+                </table>
               </div>
-            )}
-          </>
-        )}
+
+              {totalPages > 1 && (
+                <div className={styles.pagination}>
+                  <button
+                    disabled={currentPage === 1}
+                    onClick={() => setCurrentPage(currentPage - 1)}
+                    className={styles.pageButton}
+                  >
+                    <FiChevronLeft /> Previous
+                  </button>
+
+                  <span className={styles.pageInfo}>
+                    Page {currentPage} of {totalPages}
+                  </span>
+
+                  <button
+                    disabled={currentPage === totalPages}
+                    onClick={() => setCurrentPage(currentPage + 1)}
+                    className={styles.pageButton}
+                  >
+                    Next <FiChevronRight />
+                  </button>
+                </div>
+              )}
+            </>
+          )}
+        </main>
       </div>
       {/* Add Training Modal */}
       {showAddForm && (

@@ -1,11 +1,11 @@
 import React, { useState, useEffect } from "react";
-import { useParams, useNavigate } from "react-router-dom";
+import { useParams } from "react-router-dom";
 import { MapContainer, TileLayer, Marker } from "react-leaflet";
 import L from "leaflet";
 import Sidebar from "../components/Sidebar";
 import { trainingAPI } from "../utils/api";
 import styles from "../styles/AdminReviewTraining.module.css";
-import { FiChevronLeft, FiChevronRight, FiDownload } from "react-icons/fi";
+import { FiDownload, FiMenu } from "react-icons/fi";
 
 // Fix Leaflet markers
 delete L.Icon.Default.prototype._getIconUrl;
@@ -20,11 +20,11 @@ L.Icon.Default.mergeOptions({
 
 const AdminReviewTraining = () => {
   const { id } = useParams();
-  const navigate = useNavigate();
   const [training, setTraining] = useState(null);
   const [comments, setComments] = useState("");
   const [loading, setLoading] = useState(true);
   const [actionLoading, setActionLoading] = useState(false);
+  const [sidebarOpen, setSidebarOpen] = useState(false);
 
   useEffect(() => {
     fetchTrainingDetails();
@@ -121,9 +121,26 @@ const AdminReviewTraining = () => {
   if (loading) {
     return (
       <div className={styles.layout}>
-        <Sidebar role="admin" />
+        <Sidebar
+          role="admin"
+          isOpen={sidebarOpen}
+          onClose={() => setSidebarOpen(false)}
+        />
         <div className={styles.container}>
-          <p>Loading training details...</p>
+          <div className={styles.topBar}>
+            <button
+              type="button"
+              className={styles.sidebarToggle}
+              onClick={() => setSidebarOpen((open) => !open)}
+              aria-label="Toggle sidebar"
+            >
+              <FiMenu size={24} />
+            </button>
+            <h1 className={styles.topBarTitle}>Training Details</h1>
+          </div>
+          <main className={styles.mainContent}>
+            <p>Loading training details...</p>
+          </main>
         </div>
       </div>
     );
@@ -132,9 +149,26 @@ const AdminReviewTraining = () => {
   if (!training) {
     return (
       <div className={styles.layout}>
-        <Sidebar role="admin" />
+        <Sidebar
+          role="admin"
+          isOpen={sidebarOpen}
+          onClose={() => setSidebarOpen(false)}
+        />
         <div className={styles.container}>
-          <p>Training not found</p>
+          <div className={styles.topBar}>
+            <button
+              type="button"
+              className={styles.sidebarToggle}
+              onClick={() => setSidebarOpen((open) => !open)}
+              aria-label="Toggle sidebar"
+            >
+              <FiMenu size={24} />
+            </button>
+            <h1 className={styles.topBarTitle}>Training Details</h1>
+          </div>
+          <main className={styles.mainContent}>
+            <p>Training not found</p>
+          </main>
         </div>
       </div>
     );
@@ -142,21 +176,27 @@ const AdminReviewTraining = () => {
 
   return (
     <div className={styles.layout}>
-      <Sidebar role="admin" />
+      <Sidebar
+        role="admin"
+        isOpen={sidebarOpen}
+        onClose={() => setSidebarOpen(false)}
+      />
       <div className={styles.container}>
-        <div className={styles.navigationBar}>
+        <div className={styles.topBar}>
           <button
-            className={styles.navButton}
-            onClick={() => navigate("/admin/training-events")}
+            type="button"
+            className={styles.sidebarToggle}
+            onClick={() => setSidebarOpen((open) => !open)}
+            aria-label="Toggle sidebar"
           >
-            <FiChevronLeft />
+            <FiMenu size={24} />
           </button>
-          <button className={styles.navButton}>
-            <FiChevronRight />
-          </button>
+          <h1 className={styles.topBarTitle}>
+            {training.title || "Training Details"}
+          </h1>
         </div>
 
-        <div className={styles.mainContent}>
+        <main className={styles.mainContent}>
           {/* Left Column */}
           <div className={styles.leftColumn}>
             <div className={styles.trainingDetailsBox}>
@@ -333,7 +373,7 @@ const AdminReviewTraining = () => {
               )}
             </div>
           </div>
-        </div>
+        </main>
       </div>
     </div>
   );

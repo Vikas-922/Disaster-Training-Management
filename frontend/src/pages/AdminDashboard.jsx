@@ -883,25 +883,17 @@ const AdminDashboard = () => {
           {/* Statistics Cards */}
           <div className={styles.statsGrid}>
             <div className={styles.statCard}>
-              <div className={styles.statIcon}>
+              <div className={`${styles.statIcon} ${styles.trainingStatIcon}`}>
                 <FiBarChart2 />
               </div>
               <div className={styles.statContent}>
                 <p className={styles.statLabel}>Total Trainings</p>
                 <h2 className={styles.statValue}>{stats.totalTrainings}</h2>
               </div>
-              <div className={styles.chart}>
-                <div className={styles.barChart}>
-                  <div className={styles.bar} style={{ height: "40%" }}></div>
-                  <div className={styles.bar} style={{ height: "60%" }}></div>
-                  <div className={styles.bar} style={{ height: "80%" }}></div>
-                  <div className={styles.bar} style={{ height: "50%" }}></div>
-                </div>
-              </div>
             </div>
 
             <div className={styles.statCard}>
-              <div className={styles.statIcon}>
+              <div className={`${styles.statIcon} ${styles.volunteerStatIcon}`}>
                 <FiUsers />
               </div>
               <div className={styles.statContent}>
@@ -913,7 +905,7 @@ const AdminDashboard = () => {
             </div>
 
             <div className={styles.statCard}>
-              <div className={styles.statIcon}>
+              <div className={`${styles.statIcon} ${styles.statesStatIcon}`}>
                 <FiMapPin />
               </div>
               <div className={styles.statContent}>

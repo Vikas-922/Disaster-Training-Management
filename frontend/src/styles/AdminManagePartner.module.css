@@ -6,53 +6,60 @@
 
 .container {
   flex: 1;
-  padding: 2rem;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
   margin-left: 200px;
   background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
   min-height: 100vh;
 }
 
-.header {
+.topBar {
+  background: #f3f4f6;
+  border-bottom: 1px solid #d1d5db;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  padding: 15px 30px;
   display: flex;
   align-items: center;
-  gap: 20px;
-  margin-bottom: 2rem;
-  padding: 1.5rem;
-  background: white;
-  border-radius: 12px;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  gap: 14px;
+  color: #111827;
 }
 
-.backButton {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  background: #f5f7fa;
-  border: 1px solid #e0e0e0;
-  padding: 8px 12px;
-  border-radius: 6px;
-  cursor: pointer;
-  font-size: 14px;
-  color: #333;
-  transition: background 0.2s, border-color 0.2s;
-}
-
-.backButton:hover {
-  background: #efefef;
-  border-color: #d0d0d0;
-}
-
-.header h1 {
-  font-size: 1.8rem;
-  font-weight: 600;
-  color: #1a1a1a;
+.topBarTitle {
   margin: 0;
+  font-size: 20px;
+  line-height: 1;
+  color: #0f172a;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.sidebarToggle {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: #111827;
+  cursor: pointer;
+}
+
+.sidebarToggle:hover {
+  background: #e5e7eb;
 }
 
 .content {
+  flex: 1;
+  min-width: 0;
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 24px;
+  grid-template-columns: minmax(0, 1.15fr) minmax(360px, 0.85fr);
+  align-items: start;
+  gap: 1.5rem;
+  padding: 2rem 2.25rem;
 }
 
 .leftColumn,
@@ -65,36 +72,37 @@
 .profileBox,
 .trainingBox {
   background: white;
-  border-radius: 12px;
+  border: 1px solid #e5eaf2;
+  border-radius: 14px;
   padding: 1.5rem;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  box-shadow: 0 8px 24px rgba(31, 54, 91, 0.06);
 }
 
 .sectionTitle {
-  font-size: 1.2rem;
-  font-weight: 600;
-  color: #1a1a1a;
-  margin: 0 0 1.5rem 0;
-  padding-bottom: 12px;
-  border-bottom: 2px solid #f0f0f0;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #17243b;
+  margin: 0 0 1.25rem;
+  padding-bottom: 0.9rem;
+  border-bottom: 1px solid #e9edf4;
 }
 
 .profileGrid {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 20px;
-  margin-bottom: 24px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.9rem;
+  margin-bottom: 1.5rem;
 }
 
 .profileField {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 0.4rem;
 }
 
 .profileField label {
   font-size: 12px;
-  color: #999;
+  color: #64748b;
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.5px;
@@ -102,11 +110,12 @@
 
 .profileField p {
   font-size: 14px;
-  color: #333;
+  color: #243248;
   margin: 0;
-  padding: 8px;
-  background: #f9f9f9;
-  border-radius: 4px;
+  padding: 0.7rem 0.8rem;
+  background: #f7f9fc;
+  border: 1px solid #edf1f6;
+  border-radius: 8px;
   word-break: break-word;
 }
 
@@ -130,14 +139,14 @@
 }
 
 .accountActions {
-  padding-top: 20px;
-  border-top: 2px solid #f0f0f0;
+  padding-top: 1.25rem;
+  border-top: 1px solid #e9edf4;
 }
 
 .accountActions h3 {
   font-size: 14px;
-  color: #333;
-  margin: 0 0 12px 0;
+  color: #34445c;
+  margin: 0 0 0.75rem;
   font-weight: 600;
 }
 
@@ -186,22 +195,22 @@
   display: flex;
   flex-direction: column;
   gap: 0;
-  border: 1px solid #e0e0e0;
-  border-radius: 6px;
+  border: 1px solid #e5eaf2;
+  border-radius: 10px;
   overflow: hidden;
 }
 
 .tableHeader {
   display: grid;
-  grid-template-columns: 1fr 150px;
-  background: #f5f5f5;
-  padding: 12px 16px;
+  grid-template-columns: minmax(0, 1fr) 130px;
+  background: #f5f7fb;
+  padding: 0.85rem 1rem;
   font-weight: 600;
   font-size: 12px;
-  color: #666;
+  color: #64748b;
   text-transform: uppercase;
   letter-spacing: 0.5px;
-  border-bottom: 1px solid #e0e0e0;
+  border-bottom: 1px solid #e5eaf2;
 }
 
 .headerCell {
@@ -217,11 +226,11 @@
 
 .tableRow {
   display: grid;
-  grid-template-columns: 1fr 150px;
-  padding: 12px 16px;
-  border-bottom: 1px solid #f0f0f0;
+  grid-template-columns: minmax(0, 1fr) 130px;
+  padding: 0.9rem 1rem;
+  border-bottom: 1px solid #edf1f6;
   align-items: center;
-  transition: background 0.2s;
+  transition: background-color 0.2s;
 }
 
 .tableRow:last-child {
@@ -229,14 +238,16 @@
 }
 
 .tableRow:hover {
-  background: #fafafa;
+  background: #f8faff;
 }
 
 .cell {
   font-size: 14px;
-  color: #333;
+  color: #34445c;
   display: flex;
   align-items: center;
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
 
 .statusCompleted,
@@ -266,40 +277,52 @@
 }
 
 .noData {
-  padding: 24px;
+  padding: 2rem 1rem;
   text-align: center;
-  color: #999;
+  color: #64748b;
   font-size: 14px;
 }
 
 @media (max-width: 1200px) {
-  .container {
-    margin-left: 0;
-    padding: 1.5rem;
-  }
-
   .content {
+    padding: 1.5rem;
     grid-template-columns: 1fr;
   }
 
   .profileGrid {
-    grid-template-columns: 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
 @media (max-width: 768px) {
   .container {
+    margin-left: 0;
+    padding-top: 69px;
+  }
+
+  .topBar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 20;
+    padding: 14px 18px;
+  }
+
+  .topBarTitle {
+    min-width: 0;
+    font-size: 18px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .sidebarToggle {
+    display: flex;
+  }
+
+  .content {
     padding: 1rem;
-  }
-
-  .header {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 12px;
-  }
-
-  .header h1 {
-    font-size: 1.3rem;
   }
 
   .profileGrid {
@@ -314,16 +337,19 @@
 
 @media (max-width: 480px) {
   .container {
+    padding-top: 65px;
+  }
+
+  .topBar {
+    padding: 12px 14px;
+  }
+
+  .topBarTitle {
+    font-size: 16px;
+  }
+
+  .content {
     padding: 0.8rem;
-  }
-
-  .header {
-    flex-direction: column;
-    padding: 1rem;
-  }
-
-  .header h1 {
-    font-size: 1.1rem;
   }
 
   .profileBox,

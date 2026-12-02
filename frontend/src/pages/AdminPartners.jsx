@@ -71,18 +71,35 @@ const AdminPartners = () => {
 
   return (
     <div className={styles.layout}>
-      <Sidebar role="admin" isOpen={sidebarOpen} onClose={() => setSidebarOpen(false)} />
+      <Sidebar
+        role="admin"
+        isOpen={sidebarOpen}
+        onClose={() => setSidebarOpen(false)}
+      />
       <div className={styles.container}>
-        <div className={styles.header}>
-          {/* <button 
+        <div className={styles.topBar}>
+          <button
+            type="button"
             className={styles.sidebarToggle}
-            onClick={() => setSidebarOpen(!sidebarOpen)}
+            onClick={() => setSidebarOpen((open) => !open)}
             aria-label="Toggle sidebar"
           >
             <FiMenu size={24} />
-          </button> */}
-          <div className={styles.headerContent}>
-            <h1>Partner Organizations</h1>
+          </button>
+          <h1 className={styles.topBarTitle}>Partner Organizations</h1>
+        </div>
+
+        <main className={styles.mainContent}>
+          <div className={styles.controls}>
+            <div className={styles.searchBox}>
+              <FiSearch className={styles.searchIcon} />
+              <input
+                type="text"
+                placeholder="Search..."
+                value={searchTerm}
+                onChange={(e) => setSearchTerm(e.target.value)}
+              />
+            </div>
             <button
               className={styles.addPartnerButton}
               onClick={() => navigate("/admin/add-partner")}
@@ -91,73 +108,78 @@ const AdminPartners = () => {
             </button>
           </div>
 
-          <div className={styles.searchBox}>
-            <FiSearch className={styles.searchIcon} />
-            <input
-              type="text"
-              placeholder="Search..."
-              value={searchTerm}
-              onChange={(e) => setSearchTerm(e.target.value)}
-            />
-          </div>
-        </div>
+          {loading ? (
+            <div className={styles.loadingState}>
+              <p>Loading partners...</p>
+            </div>
+          ) : (
+            <div className={styles.partnersGrid}>
+              {filteredPartners.length > 0 ? (
+                filteredPartners.map((partner) => (
+                  <div key={partner._id} className={styles.partnerCard}>
+                    <div className={styles.cardHeader}>
+                      <img
+                        src={getPartnerLogoUrl(partner.organizationName)}
+                        alt={partner.organizationName}
+                        className={styles.partnerLogo}
+                      />
+                    </div>
 
-        {loading ? (
-          <div className={styles.loadingState}>
-            <p>Loading partners...</p>
-          </div>
-        ) : (
-          <div className={styles.partnersGrid}>
-            {filteredPartners.length > 0 ? (
-              filteredPartners.map((partner) => (
-                <div key={partner._id} className={styles.partnerCard}>
-                  <div className={styles.cardHeader}>
-                    <img
-                      src={getPartnerLogoUrl(partner.organizationName)}
-                      alt={partner.organizationName}
-                      className={styles.partnerLogo}
-                    />
-                  </div>
+                    <div className={styles.cardBody}>
+                      <h2 className={styles.partnerName}>
+                        {partner.organizationName}
+                      </h2>
 
-                  <div className={styles.cardBody}>
-                    <h2 className={styles.partnerName}>
-                      {partner.organizationName}
-                    </h2>
+                      <div className={styles.partnerDetails}>
+                        <div className={styles.detailRow}>
+                          <span className={styles.label}>Type:</span>
+                          <span className={styles.value}>
+                            {partner.organizationType || "Organization"}
+                          </span>
+                        </div>
 
-                    <div className={styles.partnerDetails}>
-                      <div className={styles.detailRow}>
-                        <span className={styles.label}>Type:</span>
-                        <span className={styles.value}>
-                          {partner.organizationType || "Organization"}
-                        </span>
-                      </div>
+                        <div className={styles.detailRow}>
+                          <span className={styles.label}>Contact:</span>
+                          <span className={styles.value}>
+                            {partner.email || "N/A"}
+                          </span>
+                        </div>
 
-                      <div className={styles.detailRow}>
-                        <span className={styles.label}>Contact:</span>
-                        <span className={styles.value}>
-                          {partner.email || "N/A"}
-                        </span>
+                        <div className={styles.detailRow}>
+                          <span className={styles.label}>Status:</span>
+                          <span
+                            className={
+                              partner.status === "blocked"
+                                ? styles.statusBlocked
+                                : styles.statusActive
+                            }
+                          >
+                            {partner.status === "blocked"
+                              ? "Blocked"
+                              : "Active"}
+                          </span>
+                        </div>
                       </div>
                     </div>
-                  </div>
 
-                  <div className={styles.cardFooter}>
-                    <button
-                      className={styles.manageButton}
-                      onClick={() => handleManage(partner._id)}
-                    >
-                      Manage
-                    </button>
+                    <div className={styles.cardFooter}>
+                      <button
+                        className={styles.manageButton}
+                        onClick={() => handleManage(partner._id)}
+                      >
+                        Manage
+                      </button>
+                    </div>
                   </div>
+                ))
+              ) : (
+                <div className={styles.noData}>
+                  <p>No partners found</p>
                 </div>
-              ))
-            ) : (
-              <div className={styles.noData}>
-                <p>No partners found</p>
-              </div>
-            )}
-          </div>
-        )}
+              )}
+            </div>
+          )}
+        </main>
       </div>
     </div>
   );

@@ -177,14 +177,27 @@
 .statIcon {
   width: 52px;
   height: 52px;
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
   border-radius: 10px;
   display: flex;
   align-items: center;
   justify-content: center;
-  color: white;
   font-size: 1.5rem;
   flex-shrink: 0;
+}
+
+.trainingStatIcon {
+  background: #eaf2ff;
+  color: #1d4ed8;
+}
+
+.volunteerStatIcon {
+  background: #e9f8ef;
+  color: #15803d;
+}
+
+.statesStatIcon {
+  background: #fff7e6;
+  color: #b45309;
 }
 
 .statContent {
@@ -194,44 +207,16 @@
 .statLabel {
   font-size: 0.82rem;
   color: #888;
-  margin: 0 0 0.35rem 0;
   font-weight: 500;
   text-transform: uppercase;
   letter-spacing: 0.5px;
 }
 
 .statValue {
-  font-size: 1.6rem;
+  font-size: 1.4rem;
   font-weight: 700;
   color: #1a1a1a;
   margin: 0;
-}
-
-.chart {
-  display: flex;
-  align-items: flex-end;
-  gap: 0.3rem;
-  height: 32px;
-}
-
-.barChart {
-  display: flex;
-  align-items: flex-end;
-  gap: 0.25rem;
-  width: 50px;
-  height: 32px;
-}
-
-.bar {
-  flex: 1;
-  background: linear-gradient(180deg, #667eea 0%, #764ba2 100%);
-  border-radius: 3px;
-  opacity: 0.7;
-  transition: opacity 0.3s ease;
-}
-
-.bar:hover {
-  opacity: 1;
 }
 
 /* Main Content */
@@ -736,6 +721,50 @@
 }
 
 @media (max-width: 768px) {
+  .adminLayout {
+    height: auto;
+    min-height: 100vh;
+  }
+
+  .dashboardContainer {
+    width: 100%;
+    min-width: 0;
+    min-height: 100vh;
+    height: auto;
+    margin-left: 0;
+    padding: 62px 0 0;
+    overflow-y: visible;
+  }
+
+  .topBar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 20;
+    min-height: 62px;
+    box-sizing: border-box;
+    gap: 0.75rem;
+    padding: 12px 16px;
+  }
+
+  .topBarTitle {
+    min-width: 0;
+    font-size: 18px;
+    line-height: 1.2;
+    overflow-wrap: anywhere;
+  }
+
+  .headerActions {
+    flex-shrink: 0;
+  }
+
+  .mainContentWrapper {
+    min-width: 0;
+    padding: 1rem;
+    overflow: visible;
+  }
+
   .heatmapPopup {
     min-width: 220px;
     font-size: 12px;
@@ -782,10 +811,6 @@
     cursor: pointer;
   }
 
-  .dashboardContainer {
-    padding: 1rem;
-  }
-
   .header h1 {
     font-size: 1.5rem;
   }
@@ -799,14 +824,15 @@
   }
 
   .statsGrid {
-    grid-template-columns: 1fr;
-    gap: 1rem;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem;
   }
 
   .mapHeader {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 1rem;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
   }
 
   .legend {
@@ -842,12 +868,24 @@
 }
 
 @media (max-width: 480px) {
-  .dashboardContainer {
-    padding: 0.5rem;
+  .topBar {
+    padding: 12px;
+  }
+
+  .topBarTitle {
+    font-size: 16px;
+  }
+
+  .mainContentWrapper {
+    padding: 0.75rem;
   }
 
   .header h1 {
     font-size: 1.2rem;
+  }
+
+  .statsGrid {
+    grid-template-columns: 1fr;
   }
 
   .statCard {
@@ -867,10 +905,6 @@
 
   .statValue {
     font-size: 1.15rem;
-  }
-
-  .chart {
-    display: none;
   }
 
   .mapHeader h3 {
@@ -1282,7 +1316,10 @@
 
 @media (max-width: 768px) {
   .recommendationHeader {
-    flex-direction: column;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
   }
 
   .recommendationCounters {
@@ -1290,13 +1327,14 @@
   }
 
   .mapHeader {
-    flex-wrap: wrap;
+    flex-wrap: nowrap;
     gap: 0.75rem;
   }
 
   .mapHeaderActions {
-    width: 100%;
-    justify-content: space-between;
+    width: auto;
+    justify-content: flex-end;
+    margin-left: auto;
   }
 
   .filterDrawer {

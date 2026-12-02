@@ -1,5 +1,4 @@
 import { useEffect, useState } from "react";
-import { FiMenu } from "react-icons/fi";
 import Sidebar from "../components/Sidebar";
 import { analyticsAPI, trainingAPI } from "../utils/api";
 import styles from "../styles/AdminReports.module.css";
@@ -18,7 +17,16 @@ import {
   Legend,
   ResponsiveContainer,
 } from "recharts";
-import { FiDownload, FiFilter, FiCalendar } from "react-icons/fi";
+import {
+  FiAward,
+  FiBarChart2,
+  FiCalendar,
+  FiCheckCircle,
+  FiDownload,
+  FiMapPin,
+  FiMenu,
+  FiUsers,
+} from "react-icons/fi";
 import jsPDF from "jspdf";
 import * as XLSX from "xlsx";
 
@@ -70,10 +78,8 @@ const AdminReports = () => {
         }),
       );
       setTrainingThemeDistribution(themeData);
-      console.log("Theme Data:", themeData);
 
       // Process participants by state
-      console.log("Raw trainingsByState:", coverageData.trainingsByState);
       const stateData = (coverageData.trainingsByState || [])
         .filter((item) => item.participants > 0) // Filter out states with 0 participants
         .sort((a, b) => (b.participants || 0) - (a.participants || 0))
@@ -83,7 +89,6 @@ const AdminReports = () => {
           value: item.participants || 0,
           fill: colors[idx % colors.length],
         }));
-      console.log("Processed State Data:", stateData);
       setParticipantsByState(stateData);
 
       // Process monthly training trends (group by month from all trainings)
@@ -420,17 +425,39 @@ const AdminReports = () => {
     }
   };
 
+  const renderTopBar = (actions = null) => (
+    <div className={styles.topBar}>
+      <button
+        type="button"
+        className={styles.sidebarToggle}
+        onClick={() => setSidebarOpen((open) => !open)}
+        aria-label="Toggle sidebar"
+      >
+        <FiMenu size={24} />
+      </button>
+      <div className={styles.topBarHeading}>
+        <h1 className={styles.topBarTitle}>Reports &amp; Analytics</h1>
+        <p className={styles.topBarSubtitle}>
+          Training data insights and performance metrics
+        </p>
+      </div>
+      {actions}
+    </div>
+  );
+
   if (loading) {
     return (
       <div className={styles.layout}>
-        <Sidebar role="admin" />
+        <Sidebar
+          role="admin"
+          isOpen={sidebarOpen}
+          onClose={() => setSidebarOpen(false)}
+        />
         <div className={styles.container}>
-          <div style={{ textAlign: "center", padding: "2rem" }}>
-            <p style={{ fontSize: "1.1rem", color: "#666" }}>
-              Loading reports...
-            </p>
-            <div style={{ marginTop: "1rem", color: "#667eea" }}>⏳</div>
-          </div>
+          {renderTopBar()}
+          <main className={styles.mainContent}>
+            <p className={styles.loadingState}>Loading reports...</p>
+          </main>
         </div>
       </div>
     );
@@ -439,13 +466,16 @@ const AdminReports = () => {
   if (error) {
     return (
       <div className={styles.layout}>
-        <Sidebar role="admin" />
+        <Sidebar
+          role="admin"
+          isOpen={sidebarOpen}
+          onClose={() => setSidebarOpen(false)}
+        />
         <div className={styles.container}>
-          <div
-            style={{ textAlign: "center", padding: "2rem", color: "#d32f2f" }}
-          >
-            <p>{error}</p>
-          </div>
+          {renderTopBar()}
+          <main className={styles.mainContent}>
+            <p className={styles.errorState}>{error}</p>
+          </main>
         </div>
       </div>
     );
@@ -459,50 +489,39 @@ const AdminReports = () => {
         onClose={() => setSidebarOpen(false)}
       />
       <div className={styles.container}>
-        {/* Header */}
-        <div className={styles.header}>
-          {/* <button 
-            className={styles.sidebarToggle}
-            onClick={() => setSidebarOpen(!sidebarOpen)}
-            aria-label="Toggle sidebar"
-          >
-            <FiMenu size={24} />
-          </button> */}
-          <div>
-            <h1>Reports & Analytics</h1>
-            <p className={styles.headerSubtitle}>
-              Training data insights and performance metrics
-            </p>
-          </div>
+        {renderTopBar(
           <div className={styles.downloadButtons}>
             <button
               className={styles.downloadBtn}
               onClick={exportToPDF}
               title="Export as PDF"
             >
-              <FiDownload /> PDF
+              <FiDownload aria-hidden="true" /> PDF
             </button>
             <button
               className={styles.downloadBtn}
               onClick={exportToCSV}
               title="Export as CSV"
             >
-              <FiDownload /> CSV
+              <FiDownload aria-hidden="true" /> CSV
             </button>
             <button
               className={styles.downloadBtn}
               onClick={exportToExcel}
               title="Export as Excel"
             >
-              <FiDownload /> Excel
+              <FiDownload aria-hidden="true" /> Excel
             </button>
-          </div>
-        </div>
+          </div>,
+        )}
 
+        <main className={styles.mainContent}>
         {/* Statistics Cards */}
         <div className={styles.statsGrid}>
           <div className={styles.statCard}>
-            <div className={styles.statIcon}>📊</div>
+            <div className={styles.statIcon} aria-hidden="true">
+              <FiBarChart2 />
+            </div>
             <div className={styles.statContent}>
               <p className={styles.statLabel}>Total Trainings</p>
               <p className={styles.statValue}>{reportData.totalTrainings}</p>
@@ -510,7 +529,9 @@ const AdminReports = () => {
           </div>
 
           <div className={styles.statCard}>
-            <div className={styles.statIcon}>✅</div>
+            <div className={styles.statIcon} aria-hidden="true">
+              <FiCheckCircle />
+            </div>
             <div className={styles.statContent}>
               <p className={styles.statLabel}>Completed</p>
               <p className={styles.statValue}>
@@ -520,7 +541,9 @@ const AdminReports = () => {
           </div>
 
           <div className={styles.statCard}>
-            <div className={styles.statIcon}>📅</div>
+            <div className={styles.statIcon} aria-hidden="true">
+              <FiCalendar />
+            </div>
             <div className={styles.statContent}>
               <p className={styles.statLabel}>Planned</p>
               <p className={styles.statValue}>{reportData.plannedTrainings}</p>
@@ -528,7 +551,9 @@ const AdminReports = () => {
           </div>
 
           <div className={styles.statCard}>
-            <div className={styles.statIcon}>👥</div>
+            <div className={styles.statIcon} aria-hidden="true">
+              <FiUsers />
+            </div>
             <div className={styles.statContent}>
               <p className={styles.statLabel}>Total Participants</p>
               <p className={styles.statValue}>
@@ -538,7 +563,9 @@ const AdminReports = () => {
           </div>
 
           <div className={styles.statCard}>
-            <div className={styles.statIcon}>🌍</div>
+            <div className={styles.statIcon} aria-hidden="true">
+              <FiMapPin />
+            </div>
             <div className={styles.statContent}>
               <p className={styles.statLabel}>States Covered</p>
               <p className={styles.statValue}>{reportData.statesCovered}</p>
@@ -546,7 +573,9 @@ const AdminReports = () => {
           </div>
 
           <div className={styles.statCard}>
-            <div className={styles.statIcon}>📜</div>
+            <div className={styles.statIcon} aria-hidden="true">
+              <FiAward />
+            </div>
             <div className={styles.statContent}>
               <p className={styles.statLabel}>Certificates Issued</p>
               <p className={styles.statValue}>
@@ -778,6 +807,7 @@ const AdminReports = () => {
             </p>
           </div>
         </div>
+        </main>
       </div>
     </div>
   );

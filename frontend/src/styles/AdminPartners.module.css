@@ -6,35 +6,68 @@
 
 .container {
   flex: 1;
-  padding: 2rem;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
   margin-left: 200px;
   background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
   min-height: 100vh;
 }
 
-.header {
+.topBar {
+  background: #f3f4f6;
+  border-bottom: 1px solid #d1d5db;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  padding: 15px 30px;
   display: flex;
-  justify-content: flex-start;
   align-items: center;
-  gap: 2rem;
-  margin-bottom: 2rem;
-  padding: 1.5rem;
-  background: white;
-  border-radius: 12px;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  gap: 14px;
+  color: #111827;
 }
 
-.header h1 {
-  font-size: 1.8rem;
-  font-weight: 600;
-  color: #1a1a1a;
+.topBarTitle {
   margin: 0;
+  font-size: 20px;
+  line-height: 1;
+  color: #0f172a;
+  font-weight: 600;
 }
 
-.headerContent {
+.sidebarToggle {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: #111827;
+  cursor: pointer;
+}
+
+.sidebarToggle:hover {
+  background: #e5e7eb;
+}
+
+.mainContent {
+  flex: 1;
+  min-width: 0;
+  padding: 2rem 2.25rem;
+}
+
+.controls {
   display: flex;
   align-items: center;
+  justify-content: space-between;
   gap: 1rem;
+  margin-bottom: 1.5rem;
+  padding: 0.5rem 0.75rem;
+  background: white;
+  border: 1px solid #e5eaf2;
+  border-radius: 14px;
+  box-shadow: 0 8px 24px rgba(31, 54, 91, 0.06);
 }
 
 .addPartnerButton {
@@ -60,9 +93,10 @@
   background: #f5f7fa;
   border-radius: 8px;
   padding: 0 12px;
-  width: 200px;
-  border: 1px solid #e0e0e0;
-  margin-left: auto;
+  flex: 1;
+  max-width: 360px;
+  min-height: 42px;
+  border: 1px solid #dfe5ee;
 }
 
 .searchIcon {
@@ -87,106 +121,152 @@
 .partnersGrid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-  gap: 24px;
-  margin-top: 20px;
+  gap: 20px;
 }
 
 .partnerCard {
   background: white;
-  border-radius: 12px;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  box-shadow: 0 4px 14px rgba(31, 54, 91, 0.06);
   overflow: hidden;
   transition:
-    transform 0.2s,
-    box-shadow 0.2s;
+    transform 0.2s ease,
+    box-shadow 0.2s ease,
+    border-color 0.2s ease;
   display: flex;
   flex-direction: column;
   height: 100%;
 }
 
 .partnerCard:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  transform: translateY(-2px);
+  border-color: #cbd5e1;
+  box-shadow: 0 10px 24px rgba(31, 54, 91, 0.12);
 }
 
 .cardHeader {
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-  padding: 20px;
+  background: #f1f5fb;
+  padding: 18px 20px;
   display: flex;
   justify-content: center;
   align-items: center;
-  min-height: 120px;
+  min-height: 96px;
+  border-bottom: 1px solid #e8edf5;
 }
 
 .partnerLogo {
-  width: 80px;
-  height: 80px;
+  width: 60px;
+  height: 60px;
   border-radius: 50%;
   object-fit: cover;
-  border: 3px solid white;
+  border: 3px solid #fff;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.12);
 }
 
 .cardBody {
-  padding: 16px;
+  padding: 20px;
   flex: 1;
 }
 
 .partnerName {
-  font-size: 16px;
+  min-height: 2.8em;
+  font-size: 17px;
+  line-height: 1.4;
   font-weight: 600;
-  color: #333;
-  margin: 0 0 12px 0;
-  word-break: break-word;
+  color: #17243b;
+  margin: 0 0 14px;
+  overflow-wrap: anywhere;
 }
 
 .partnerDetails {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  border-top: 1px solid #edf1f6;
 }
 
 .detailRow {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
+  display: grid;
+  grid-template-columns: 82px minmax(0, 1fr);
+  align-items: start;
+  gap: 12px;
+  padding: 11px 0;
+  border-bottom: 1px solid #edf1f6;
 }
 
 .label {
   font-size: 12px;
-  color: #999;
+  line-height: 1.5;
+  color: #64748b;
   font-weight: 600;
-  text-transform: uppercase;
 }
 
 .value {
-  font-size: 14px;
-  color: #333;
-  word-break: break-all;
+  min-width: 0;
+  font-size: 13px;
+  line-height: 1.5;
+  color: #334155;
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+
+.statusActive,
+.statusBlocked {
+  display: inline-flex;
+  align-items: center;
+  width: fit-content;
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 12px;
+  line-height: 1.4;
+  font-weight: 600;
+}
+
+.statusActive {
+  background: #e8f5e9;
+  color: #2e7d32;
+}
+
+.statusBlocked {
+  background: #ffebee;
+  color: #c62828;
 }
 
 .cardFooter {
-  padding: 12px 16px 16px 16px;
+  margin-top: auto;
+  padding: 16px 20px 20px;
 }
 
 .manageButton {
   width: 100%;
-  padding: 10px;
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  min-height: 42px;
+  padding: 10px 14px;
+  background: #1e40af;
   color: white;
   border: none;
-  border-radius: 6px;
+  border-radius: 8px;
   font-size: 14px;
   font-weight: 600;
   cursor: pointer;
-  transition: opacity 0.2s;
+  transition:
+    background-color 0.2s ease,
+    box-shadow 0.2s ease,
+    transform 0.2s ease;
 }
 
 .manageButton:hover {
-  opacity: 0.9;
+  background: #1d4ed8;
+  box-shadow: 0 4px 10px rgba(30, 64, 175, 0.2);
+  transform: translateY(-1px);
 }
 
 .manageButton:active {
-  opacity: 0.8;
+  transform: translateY(0);
+}
+
+.manageButton:focus-visible {
+  outline: 3px solid rgba(59, 130, 246, 0.4);
+  outline-offset: 2px;
 }
 
 .loadingState,
@@ -201,18 +281,8 @@
 
 /* Responsive Design */
 @media (max-width: 1200px) {
-  .container {
-    margin-left: 0;
+  .mainContent {
     padding: 1.5rem;
-  }
-
-  .header {
-    flex-direction: column;
-    gap: 1rem;
-  }
-
-  .searchBox {
-    width: 100%;
   }
 
   .partnersGrid {
@@ -223,11 +293,39 @@
 
 @media (max-width: 768px) {
   .container {
+    margin-left: 0;
+    padding-top: 69px;
+  }
+
+  .topBar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 20;
+    padding: 14px 18px;
+  }
+
+  .topBarTitle {
+    font-size: 18px;
+  }
+
+  .sidebarToggle {
+    display: flex;
+  }
+
+  .mainContent {
     padding: 1rem;
   }
 
-  .header h1 {
-    font-size: 1.3rem;
+  .controls {
+    align-items: stretch;
+    flex-direction: column;
+    padding: 0.5rem 0.75rem;
+  }
+
+  .searchBox {
+    max-width: none;
   }
 
   .partnersGrid {
@@ -236,32 +334,34 @@
   }
 
   .cardHeader {
-    min-height: 100px;
+    min-height: 88px;
   }
 
   .partnerLogo {
-    width: 70px;
-    height: 70px;
+    width: 56px;
+    height: 56px;
   }
 }
 
 @media (max-width: 480px) {
   .container {
+    padding-top: 65px;
+  }
+
+  .topBar {
+    padding: 12px 14px;
+  }
+
+  .topBarTitle {
+    font-size: 16px;
+  }
+
+  .mainContent {
     padding: 0.8rem;
   }
 
-  .header {
-    flex-direction: column;
-    padding: 1rem;
-  }
-
-  .header h1 {
-    font-size: 1.1rem;
-  }
-
-  .searchBox {
+  .addPartnerButton {
     width: 100%;
-    font-size: 12px;
   }
 
   .partnersGrid {
