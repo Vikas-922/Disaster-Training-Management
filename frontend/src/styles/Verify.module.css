@@ -16,7 +16,7 @@
 .hero {
   background: linear-gradient(135deg, #003d7a 0%, #005fa3 100%);
   color: white;
-  padding: 32px 20px;
+  padding: 20px 20px;
   text-align: center;
 }
 
@@ -68,10 +68,10 @@
 
 .input {
   flex: 1;
-  padding: 18px 24px 18px 58px;
+  padding: 14px 24px 14px 58px;
   border: 2px solid #e0f2fe;
   border-radius: 12px;
-  font-size: 17px;
+  font-size: 18px;
   transition: all 0.3s;
   background: white;
   color: #0f172a;
@@ -99,12 +99,12 @@
 }
 
 .btn {
-  padding: 18px 48px;
+  padding: 12px 48px;
   background: linear-gradient(135deg, #0284c7 0%, #0369a1 100%);
   color: white;
   border: none;
   border-radius: 12px;
-  font-size: 16px;
+  font-size: 20px;
   font-weight: 700;
   cursor: pointer;
   transition: all 0.3s;
@@ -322,12 +322,19 @@
     padding: 24px;
   }
 
+  input.input {
+    padding: 8px 20px;
+    font-size: 18px;
+  }
+
   .input-group {
     flex-direction: column;
   }
 
   .btn {
     width: 100%;
+    font-size: 16px;
+    padding: 12px 0;
   }
 
   .result-details {

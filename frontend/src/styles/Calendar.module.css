@@ -16,7 +16,7 @@
 .hero {
   background: linear-gradient(135deg, #003d7a 0%, #005fa3 100%);
   color: white;
-  padding: 32px 20px;
+  padding: 26px 20px;
   text-align: center;
 }
 
@@ -36,7 +36,7 @@
 .content {
   max-width: 1200px;
   margin: 0 auto;
-  padding: 60px 20px;
+  padding: 28px 20px;
 }
 
 .filters {
@@ -76,11 +76,6 @@
   border-color: #0284c7;
 }
 
-.filter-icon {
-  color: #0284c7;
-  font-size: 16px;
-  flex-shrink: 0;
-}
 
 .filter-btn {
   padding: 9px 16px;
@@ -283,7 +278,7 @@
 /* Statistics Section */
 .stats-section {
   background: white;
-  padding: 60px 20px;
+  padding: 20px 20px;
   border-top: 1px solid #e5e7eb;
   margin-bottom: 40px;
 }
@@ -292,7 +287,7 @@
   text-align: center;
   font-size: 28px;
   font-weight: 700;
-  margin-bottom: 40px;
+  margin-bottom: 18px;
   color: #1f2937;
 }
 
@@ -308,15 +303,14 @@
   background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
   border: 2px solid #bae6fd;
   border-radius: 12px;
-  padding: 24px;
+  padding: 14px;
   text-align: center;
 }
 
 .stat-number {
-  font-size: 36px;
+  font-size: 28px;
   font-weight: 700;
   color: #003d7a;
-  margin-bottom: 8px;
 }
 
 .stat-label {
@@ -534,7 +528,7 @@
 
 @media (max-width: 768px) {
   .hero {
-    padding: 40px 20px;
+    padding: 20px 20px;
   }
 
   .title {
@@ -546,7 +540,7 @@
   }
 
   .content {
-    padding: 40px 20px;
+    padding: 20px 20px;
   }
 
   .trainings-grid {
@@ -596,7 +590,20 @@
   }
 
   .filter-buttons {
-    flex-direction: column;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: stretch;
+  }
+
+  .filter-select-wrap {
+    box-sizing: border-box;
+    width: 100%;
+    /* min-width: 0; */
+    padding: 0;
+  }
+
+  .filter-select {
+    /* min-width: 0; */
   }
 
   .filter-btn,

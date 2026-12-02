@@ -286,7 +286,7 @@ const AdminReports = () => {
       doc.setFontSize(9);
       doc.setTextColor(153, 153, 153);
       doc.text(
-        "© 2026 NDMA Training Portal. All rights reserved.",
+        "National Disaster Management Authority",
         pageWidth / 2,
         pageHeight - 10,
         { align: "center" },

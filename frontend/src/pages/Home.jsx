@@ -553,8 +553,7 @@ export default function Home() {
 
           <div className={styles["footer-bottom"]}>
             <p className={styles["footer-copyright"]}>
-              © 2024 National Disaster Management Authority (NDMA). All rights
-              reserved.
+              National Disaster Management Authority
             </p>
             <p className={styles["footer-credit"]}>
               Built for Capacity Building & Training Division, NDMA

@@ -80,7 +80,7 @@
 .counter-card {
   background-color: #003d7a;
   color: white;
-  padding: 30px;
+  padding: 16px;
   border-radius: 8px;
   display: flex;
   align-items: center;
@@ -89,7 +89,7 @@
 }
 
 .counter-icon {
-  font-size: 40px;
+  font-size: 30px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -111,7 +111,7 @@
 }
 
 .counter-number {
-  font-size: 32px;
+  font-size: 22px;
   font-weight: 700;
   line-height: 1;
 }
@@ -735,6 +735,19 @@
 }
 
 @media (max-width: 480px) {
+
+  .counters-section {
+    padding: 18px 22px;
+
+    .counters-wrapper{
+      gap: 15px;
+    }
+
+    .counter-icon{
+      font-size: 26px;
+    }
+  }
+
   .footer-content {
     grid-template-columns: 1fr;
   }

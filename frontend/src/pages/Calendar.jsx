@@ -3,11 +3,11 @@ import Navbar from "../components/Navbar";
 import styles from "../styles/Calendar.module.css";
 import {
   FiCalendar,
+  FiMap,
   FiMapPin,
   FiUsers,
   FiClock,
   FiX,
-  FiFilter,
 } from "react-icons/fi";
 import { trainingAPI } from "../utils/api";
 import themeOptions from "../data/themes.json";
@@ -387,7 +387,6 @@ export default function Calendar() {
             <div className={styles["filter-buttons"]}>
               {/* Theme Filter */}
               <div className={styles["filter-select-wrap"]}>
-                <FiFilter className={styles["filter-icon"]} />
                 <select
                   className={styles["filter-select"]}
                   value={selectedTheme}
@@ -446,7 +445,7 @@ export default function Calendar() {
                 className={`${styles["filter-btn"]} ${styles["map-btn"]}`}
                 onClick={() => setShowMapModal(true)}
               >
-                <FiMapPin style={{ marginRight: "6px" }} />
+                <FiMap style={{ marginRight: "6px" }} />
                 Map
               </button>
             </div>
@@ -615,10 +614,7 @@ export default function Calendar() {
       </div>
 
       <footer className={styles["footer"]}>
-        <p>
-          &copy; 2024 National Disaster Management Authority (NDMA). All rights
-          reserved.
-        </p>
+        <p>National Disaster Management Authority</p>
       </footer>
     </div>
   );

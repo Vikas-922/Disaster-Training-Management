@@ -582,10 +582,7 @@ export default function Resources() {
       </div>
 
       <footer className={styles["footer"]}>
-        <p>
-          &copy; 2024 National Disaster Management Authority (NDMA). All rights
-          reserved.
-        </p>
+        <p>National Disaster Management Authority</p>
       </footer>
     </div>
   );
