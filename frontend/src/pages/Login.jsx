@@ -5,6 +5,12 @@ import Navbar from "../components/Navbar";
 import { authAPI } from "../utils/api";
 import styles from "../styles/Login.module.css";
 
+const demoAccounts = [
+  { role: "Admin", email: "admin@ndma.gov.in" },
+  { role: "Partner", email: "partner1@ngo.org" },
+  { role: "Participant", email: "participant2@gmail.com" },
+];
+
 export default function Login() {
   const navigate = useNavigate();
   const { login } = useAuth();
@@ -89,6 +95,32 @@ export default function Login() {
               {loading ? "Logging in..." : "Login"}
             </button>
           </form>
+
+          <section className={styles["demo-logins"]} aria-labelledby="demo-logins-title">
+            <h2 id="demo-logins-title">Demo logins</h2>
+            <ul>
+              {demoAccounts.map(({ role, email }) => (
+                <li key={role} className={styles["demo-login"]}>
+                  <div>
+                    <strong>{role}</strong>
+                    <span>Email: {email}</span>
+                    <span>Password: {email}</span>
+                  </div>
+                  <button
+                    type="button"
+                    className={styles["fill-login-btn"]}
+                    onClick={() => {
+                      setEmail(email);
+                      setPassword(email);
+                      setError("");
+                    }}
+                  >
+                    Fill login
+                  </button>
+                </li>
+              ))}
+            </ul>
+          </section>
 
           <div className={styles["login-footer"]}>
             New Participant?{" "}

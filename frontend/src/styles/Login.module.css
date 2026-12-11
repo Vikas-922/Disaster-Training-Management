@@ -95,6 +95,68 @@
   background-color: #1e3a8a;
 }
 
+.demo-logins {
+  margin-top: 24px;
+  padding-top: 20px;
+  border-top: 1px solid #e5e7eb;
+}
+
+.demo-logins h2 {
+  margin: 0 0 12px;
+  color: #1f2937;
+  font-size: 15px;
+}
+
+.demo-logins ul {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.demo-login {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px;
+  border: 1px solid #e5e7eb;
+  border-radius: 6px;
+}
+
+.demo-login div {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+  color: #6b7280;
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+
+.demo-login strong {
+  color: #1f2937;
+  font-size: 13px;
+}
+
+.fill-login-btn {
+  flex: 0 0 auto;
+  padding: 7px 10px;
+  border: 1px solid var(--primary-color);
+  border-radius: 5px;
+  background: white;
+  color: var(--primary-color);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.fill-login-btn:hover {
+  background: #eff6ff;
+}
+
 .login-footer {
   text-align: center;
   margin-top: 20px;
